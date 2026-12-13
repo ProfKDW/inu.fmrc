@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const P = new URLSearchParams(location.search);
+const W = +(P.get('w') || 2400), H = +(P.get('h') || 1000);
+const CAM = (P.get('cam') || '4.6,2.3,5.2').split(',').map(Number);
+const TGT = (P.get('tgt') || '0.2,0.05,0').split(',').map(Number);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+// background gradient (navy studio)
+{
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d');
+  const r = g.createRadialGradient(760, 250, 10, 700, 260, 700);
+  r.addColorStop(0, '#18376e'); r.addColorStop(.5, '#0b1d44'); r.addColorStop(1, '#060e22');
+  g.fillStyle = r; g.fillRect(0, 0, 1024, 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scene.background = t;
+}
+scene.fog = new THREE.Fog(0x091a3c, 7, 17);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.38;
+
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+camera.position.set(...CAM); camera.lookAt(...TGT);
+
+// lights
+const key = new THREE.DirectionalLight(0xfff3e2, 1.7); key.position.set(4, 6, 5); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 4; key.shadow.camera.bottom = -4; key.shadow.radius = 6;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x5f8fff, 3.2); rim.position.set(-5, 3, -4); scene.add(rim);
+const rim2 = new THREE.DirectionalLight(0xffc24a, 1.1); rim2.position.set(2, -1, -5); scene.add(rim2);
+scene.add(new THREE.HemisphereLight(0x8fb0ff, 0x0a1430, 0.35));
+
+// floor
+{
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x06102a, roughness: 0.7, metalness: 0.25 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -1.32; floor.receiveShadow = true; scene.add(floor);
+  const grid = new THREE.GridHelper(60, 120, 0x3d64a8, 0x23417a);
+  grid.material.transparent = true; grid.material.opacity = 0.22; grid.position.y = -1.315; scene.add(grid);
+  // glow rings on the floor under the motor
+  for (const [rr, col, op] of [[2.05, 0xF0B323, .9], [2.35, 0x4f8cff, .55], [2.75, 0x4f8cff, .25]]) {
+    const ring = new THREE.Mesh(new THREE.RingGeometry(rr, rr + 0.012, 256), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op, side: THREE.DoubleSide, toneMapped: false }));
+    ring.rotation.x = -Math.PI / 2; ring.position.set(0.15, -1.31, 0.1); scene.add(ring);
+  }
+}
+
+// ---------- FEA-style colormap (INU navy -> blue -> cyan -> yellow)
+const STOPS = [[0, [10, 28, 61]], [.3, [29, 79, 156]], [.55, [60, 160, 220]], [.78, [150, 215, 200]], [1, [240, 179, 35]]];
+function cmap(v) {
+  v = Math.min(1, Math.max(0, v));
+  for (let i = 1; i < STOPS.length; i++) if (v <= STOPS[i][0]) {
+    const [a, ca] = STOPS[i - 1], [b, cb] = STOPS[i], f = (v - a) / (b - a);
+    return ca.map((x, k) => Math.round(x + (cb[k] - x) * f));
+  }
+  return STOPS[STOPS.length - 1][1];
+}
+const POLES = 8, SLOTS = 48;
+function fieldTexture(rIn, rOut, kind) {
+  const N = 1024, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'); const img = g.createImageData(N, N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const x = (i / N) * 2 * rOut - rOut, y = ((N - 1 - j) / N) * 2 * rOut - rOut; const r = Math.hypot(x, y), th = Math.atan2(y, x);
+    let v = 0;
+    if (kind === 'stator') {
+      const pole = Math.abs(Math.cos(POLES / 2 * th));
+      const tooth = 0.5 + 0.5 * Math.cos(SLOTS * th);
+      const yoke = Math.abs(Math.sin(POLES / 2 * th));
+      const rn = (r - rIn) / (rOut - rIn);
+      v = rn < 0.42 ? (0.25 + 0.75 * pole) * (0.55 + 0.45 * tooth) : (0.2 + 0.8 * yoke) * (1 - 0.6 * (rn - 0.42));
+    } else {
+      const pole = Math.abs(Math.cos(POLES / 2 * th)); const rn = r / rOut;
+      v = (0.15 + 0.85 * pole) * (0.35 + 0.65 * Math.pow(rn, 1.5)) + 0.25 * Math.exp(-Math.pow((rn - 0.82) / 0.05, 2)) * (1 - pole);
+    }
+    const [R, G, B] = cmap(v); const o = (j * N + i) * 4; img.data[o] = R; img.data[o + 1] = G; img.data[o + 2] = B; img.data[o + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  // map shape coordinates (-rOut..rOut) to uv
+  t.repeat.set(1 / (2 * rOut), 1 / (2 * rOut)); t.offset.set(0.5, 0.5); return t;
+}
+
+// ---------- geometry helpers
+const STATOR_IN = 0.62, STATOR_OUT = 1.0, SLOT_D = 0.24, STACK = 1.1;
+function statorShape(a0, a1) {
+  const s = new THREE.Shape(); const pts = [];
+  const nArc = 240;
+  for (let i = 0; i <= nArc; i++) { const a = a0 + (a1 - a0) * i / nArc; pts.push([STATOR_OUT * Math.cos(a), STATOR_OUT * Math.sin(a)]); }
+  const pitch = 2 * Math.PI / SLOTS; const slotHalf = 0.028;
+  const inner = [];
+  for (let k = 0; k < SLOTS; k++) {
+    const c = k * pitch + pitch / 2; if (c - pitch / 2 < a0 - 1e-6 || c + pitch / 2 > a1 + 1e-6) continue;
+    const r1 = STATOR_IN, r2 = STATOR_IN + SLOT_D;
+    const opening = 0.012;
+    const segs = [];
+    // tooth tip arc from start of pitch to slot opening
+    const aS = c - pitch / 2, aO1 = c - opening / r1, aO2 = c + opening / r1, aE = c + pitch / 2;
+    for (let i = 0; i <= 6; i++) { const a = aS + (aO1 - aS) * i / 6; segs.push([r1 * Math.cos(a), r1 * Math.sin(a)]); }
+    // slot neck and body (parallel sided)
+    const ux = Math.cos(c), uy = Math.sin(c), vx = -uy, vy = ux;
+    const P = (r, w) => [ux * r + vx * w, uy * r + vy * w];
+    segs.push(P(r1 + 0.02, -opening)); segs.push(P(r1 + 0.04, -slotHalf)); segs.push(P(r2, -slotHalf));
+    segs.push(P(r2 + 0.01, 0)); segs.push(P(r2, slotHalf)); segs.push(P(r1 + 0.04, slotHalf)); segs.push(P(r1 + 0.02, opening));
+    for (let i = 0; i <= 6; i++) { const a = aO2 + (aE - aO2) * i / 6; segs.push([r1 * Math.cos(a), r1 * Math.sin(a)]); }
+    inner.push(...segs);
+  }
+  inner.reverse();
+  const all = pts.concat(inner);
+  s.moveTo(...all[0]); for (let i = 1; i < all.length; i++) s.lineTo(...all[i]); s.closePath();
+  return s;
+}
+const ROT_R = 0.6;
+function rotorShape() {
+  const s = new THREE.Shape(); s.absarc(0, 0, ROT_R, 0, Math.PI * 2, false);
+  const hole = new THREE.Path(); hole.absarc(0, 0, 0.16, 0, Math.PI * 2, true); s.holes.push(hole);
+  for (let p = 0; p < POLES; p++) {
+    const c = p * 2 * Math.PI / POLES;
+    for (const sgn of [-1, 1]) {
+      // V-shaped magnet pocket: rectangle rotated
+      const ang = c + sgn * 0.17; const rr = 0.43; const L = 0.17, Wd = 0.035; const tilt = c + sgn * 0.62;
+      const cx = rr * Math.cos(ang), cy = rr * Math.sin(ang); const ex = Math.cos(tilt), ey = Math.sin(tilt), nx = -ey, ny = ex;
+      const q = [[-L / 2, -Wd / 2], [L / 2, -Wd / 2], [L / 2, Wd / 2], [-L / 2, Wd / 2]].map(([a, b]) => [cx + ex * a + nx * b, cy + ey * a + ny * b]);
+      const h = new THREE.Path(); h.moveTo(...q[3]); h.lineTo(...q[2]); h.lineTo(...q[1]); h.lineTo(...q[0]); h.closePath(); s.holes.push(h);
+    }
+  }
+  return s;
+}
+function magnetMeshes(z0, depth, mat) {
+  const g = new THREE.Group();
+  for (let p = 0; p < POLES; p++) {
+    const c = p * 2 * Math.PI / POLES;
+    for (const sgn of [-1, 1]) {
+      const ang = c + sgn * 0.17, rr = 0.43, tilt = c + sgn * 0.62;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.165, 0.031, depth), mat[p % 2]);
+      m.position.set(rr * Math.cos(ang), rr * Math.sin(ang), z0 + depth / 2); m.rotation.z = tilt; m.castShadow = true; g.add(m);
+    }
+  }
+  return g;
+}
+
+// materials
+const steel = new THREE.MeshPhysicalMaterial({ color: 0x9fb0c8, metalness: 0.85, roughness: 0.32, clearcoat: 0.3, clearcoatRoughness: 0.4 });
+const steelDark = new THREE.MeshPhysicalMaterial({ color: 0x8796ad, metalness: 0.9, roughness: 0.38 });
+const copper = new THREE.MeshPhysicalMaterial({ color: 0xc8743e, metalness: 1, roughness: 0.26, clearcoat: 0.5, clearcoatRoughness: 0.2 });
+const shaftMat = new THREE.MeshPhysicalMaterial({ color: 0xb9c2d0, metalness: 1, roughness: 0.3 });
+const magMat = [new THREE.MeshPhysicalMaterial({ color: 0x23324d, metalness: 0.7, roughness: 0.25, emissive: 0x0b3a8f, emissiveIntensity: 0.6 }),
+                new THREE.MeshPhysicalMaterial({ color: 0x2c3448, metalness: 0.7, roughness: 0.25, emissive: 0x6b4a00, emissiveIntensity: 0.5 })];
+
+const motor = new THREE.Group(); scene.add(motor);
+
+// ---------- stator: laminated stack with a 90-degree cutaway
+const CUT0 = Math.PI * 0.30, CUT1 = Math.PI * 0.80;        // removed sector (top-front)
+const sShape = statorShape(CUT1, CUT0 + Math.PI * 2);
+const LAM = 46, lt = STACK / LAM;
+const lamGeo = new THREE.ExtrudeGeometry(sShape, { depth: lt * 0.94, bevelEnabled: false, curveSegments: 4 });
+const stator = new THREE.Group();
+for (let i = 0; i < LAM; i++) {
+  const m = new THREE.Mesh(lamGeo, i % 2 ? steel : steelDark); m.position.z = -STACK / 2 + i * lt; m.castShadow = m.receiveShadow = true; stator.add(m);
+}
+// front face with FEA flux-density map
+const faceGeo = new THREE.ShapeGeometry(sShape, 4);
+const statorFace = new THREE.Mesh(faceGeo, new THREE.MeshStandardMaterial({ map: fieldTexture(STATOR_IN, STATOR_OUT, 'stator'), roughness: 0.45, metalness: 0.2, emissive: 0xffffff, emissiveMap: null, emissiveIntensity: 0 }));
+statorFace.material.emissiveMap = statorFace.material.map; statorFace.material.emissiveIntensity = 0.55;
+statorFace.position.z = -STACK / 2 + (LAM - 1) * lt + lt * 0.94 + 0.002; stator.add(statorFace);
+motor.add(stator);
+
+// ---------- hairpin winding
+{
+  const pitch = 2 * Math.PI / SLOTS; const span = 6;
+  const inSector = a => { let x = ((a - CUT1) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI); return x <= (CUT0 + 2 * Math.PI - CUT1) - 1e-6; };
+  for (let k = 0; k < SLOTS; k++) {
+    const c = k * pitch + pitch / 2; if (!inSector(c - pitch / 2) || !inSector(c + pitch / 2)) continue;
+    for (const [r, lay] of [[STATOR_IN + 0.085, 0], [STATOR_IN + 0.175, 1]]) {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.046, STACK + 0.12), copper);
+      bar.position.set(r * Math.cos(c), r * Math.sin(c), 0); bar.rotation.z = c; bar.castShadow = true; motor.add(bar);
+      // end turns on both ends, to slot k+span (wrapping), only if destination also visible
+      const c2 = c + (lay ? 1 : -1) * span * pitch;
+      if (!inSector(c2 - pitch / 2) || !inSector(c2 + pitch / 2)) continue;
+      for (const zs of [1, -1]) {
+        const z0 = zs * (STACK / 2 + 0.06), bulge = zs * (0.2 + 0.05 * lay);
+        const pts = [];
+        for (let i = 0; i <= 16; i++) {
+          const f = i / 16, a = c + (c2 - c) * f, rr = r + (lay ? -1 : 1) * 0.045 * Math.sin(Math.PI * f);
+          pts.push(new THREE.Vector3(rr * Math.cos(a), rr * Math.sin(a), z0 + bulge * Math.sin(Math.PI * f)));
+        }
+        const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, 0.019, 8, false), copper);
+        tube.castShadow = true; motor.add(tube);
+      }
+    }
+  }
+}
+
+// ---------- rotor (pulled out along the axis: exploded view)
+const EXPL = 1.75;
+const rotor = new THREE.Group(); rotor.position.z = EXPL; motor.add(rotor);
+{
+  const rS = rotorShape(); const RL = 40, rlt = STACK / RL;
+  const rg = new THREE.ExtrudeGeometry(rS, { depth: rlt * 0.94, bevelEnabled: false, curveSegments: 48 });
+  for (let i = 0; i < RL; i++) { const m = new THREE.Mesh(rg, i % 2 ? steel : steelDark); m.position.z = -STACK / 2 + i * rlt; m.castShadow = m.receiveShadow = true; rotor.add(m); }
+  const rf = new THREE.Mesh(new THREE.ShapeGeometry(rS, 48), new THREE.MeshStandardMaterial({ map: fieldTexture(0, ROT_R, 'rotor'), roughness: 0.45, metalness: 0.2, emissive: 0xffffff, emissiveIntensity: 0.55 }));
+  rf.material.emissiveMap = rf.material.map; rf.position.z = -STACK / 2 + (RL - 1) * rlt + rlt * 0.94 + 0.002; rotor.add(rf);
+  rotor.add(magnetMeshes(-STACK / 2, STACK - 0.002, magMat));
+  // shaft with keyway, shoulder and bearing
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 3.4, 96), shaftMat); shaft.rotation.x = Math.PI / 2; shaft.position.z = 0.15; shaft.castShadow = true; rotor.add(shaft);
+  const shoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.12, 96), shaftMat); shoulder.rotation.x = Math.PI / 2; shoulder.position.z = STACK / 2 + 0.1; rotor.add(shoulder);
+  const brg = new THREE.Group(); brg.position.z = STACK / 2 + 0.38; rotor.add(brg);
+  const outer = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.06, 32, 96), shaftMat); brg.add(outer);
+  const inner = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 24, 96), shaftMat); brg.add(inner);
+  for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; const b = new THREE.Mesh(new THREE.SphereGeometry(0.043, 24, 16), shaftMat); b.position.set(0.245 * Math.cos(a), 0.245 * Math.sin(a), 0); brg.add(b); }
+  const key = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.05, 0.45), steelDark); key.position.set(0, 0.165, STACK / 2 + 0.75); rotor.add(key);
+}
+
+// ---------- glowing flux lines
+const fluxMat = new THREE.MeshBasicMaterial({ color: 0x7fc4ff, toneMapped: false, transparent: true, opacity: 0.95 });
+const fluxMatY = new THREE.MeshBasicMaterial({ color: 0xFFC94A, toneMapped: false, transparent: true, opacity: 0.95 });
+function tube(pts, r, mat, parent) { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, r, 6, false), mat); parent.add(m); return m; }
+// 2D loops on stator front face (tooth -> yoke -> tooth), within visible sector
+{
+  const zf = STACK / 2 + 0.012;
+  for (let p = 0; p < POLES; p++) {
+    const a0 = p * 2 * Math.PI / POLES, a1 = a0 + 2 * Math.PI / POLES;
+    for (let n = 0; n < 3; n++) {
+      const pts = []; const span = (a1 - a0) * (0.78 - 0.18 * n);
+      const ac = (a0 + a1) / 2;
+      const ok = a => { let x = ((a - CUT1) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI); return x <= (CUT0 + 2 * Math.PI - CUT1); };
+      let good = true;
+      for (let i = 0; i <= 40; i++) {
+        const f = i / 40, a = ac - span / 2 + span * f;
+        if (!ok(a)) { good = false; break; }
+        const r = STATOR_IN + 0.04 + (0.29 - 0.05 * n) * Math.sin(Math.PI * f);
+        pts.push(new THREE.Vector3(r * Math.cos(a), r * Math.sin(a), zf));
+      }
+      if (good) tube(pts, 0.0045, n === 0 ? fluxMatY : fluxMat, motor);
+    }
+  }
+}
+// 3D arcs bridging the exploded rotor and stator bore (energy transfer)
+{
+  for (let p = 0; p < 16; p++) {
+    const a = p / 16 * Math.PI * 2 + 0.1;
+    const pts = [];
+    for (let i = 0; i <= 30; i++) {
+      const f = i / 30;
+      const r = ROT_R * (1 - f) + (STATOR_IN - 0.01) * f + 0.35 * Math.sin(Math.PI * f);
+      const z = (EXPL - STACK / 2 + 0.02) * (1 - f) + (STACK / 2 - 0.15) * f;
+      const aa = a + 0.35 * Math.sin(Math.PI * f);
+      pts.push(new THREE.Vector3(r * Math.cos(aa), r * Math.sin(aa), z));
+    }
+    tube(pts, 0.0055, p % 4 === 0 ? fluxMatY : fluxMat, motor);
+  }
+}
+// sparkle points along a helix around the motor
+{
+  const g = new THREE.BufferGeometry(); const N = 220; const pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { const f = i / N, a = f * Math.PI * 9, r = 1.25 + 0.08 * Math.sin(f * 40); pos.set([r * Math.cos(a), r * Math.sin(a), -0.9 + f * 3.4], i * 3); }
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  motor.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x9fd0ff, size: 0.018, toneMapped: false, transparent: true, opacity: 0.8 })));
+}
+
+// orientation of the whole assembly
+motor.rotation.set(+(P.get('rx')||0.05), +(P.get('ry')||-0.15), 0);
+motor.position.set(...(P.get('mp')||'0.15,0,0.1').split(',').map(Number));
+
+// ---------- render with bloom
+const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
+const composer = new EffectComposer(renderer, rt);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.6, 0.45, 0.93));
+composer.addPass(new OutputPass());
+composer.render();
+window.__done = true;
+</script>
+</body></html>
