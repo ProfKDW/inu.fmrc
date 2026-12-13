@@ -366,7 +366,7 @@ STAGE_IMG = ['em-1.jpg', 'eccc-3.jpg', 'ipcl-3.jpg', 'hpp-1.jpg']
 # ---------------------------------------------------------------- live data (Google Sheets)
 # Paste the ID of the shared Google Sheet here (the long code between /d/ and /edit in its address),
 # then run  python3 tools/build.py .  Leave empty to show only the content written in this file.
-SHEET_ID = ''
+SHEET_ID = '11ZqfcTvhqayO6zWBxwPi533ZpMMg_ToL4E4sxR6jH44'
 
 # Lab members by program. Used when the sheet is not connected; the "구성원" tab replaces these.
 MEMBERS = {
