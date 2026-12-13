@@ -6,7 +6,12 @@ window.FMRI_CONFIG = {
   "seminars": "세미나",
   "members": "구성원",
   "faculty": "교수정보",
-  "hero": "메인사진"
+  "hero": "메인사진",
+  "figs": "메인숫자",
+  "history": "연혁",
+  "centers": "산하센터",
+  "partners": "협력기관",
+  "programs": "교육프로그램"
  },
  "labs": {
   "em": {

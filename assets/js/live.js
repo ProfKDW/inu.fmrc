@@ -1,5 +1,5 @@
 /* Live content from the shared Google Sheet.
-   Reads five tabs (소식, 세미나, 구성원, 교수정보, 메인사진) and updates the matching parts of the page.
+   Reads the tabs 소식, 세미나, 구성원, 교수정보, 메인사진, 메인숫자, 연혁, 산하센터, 협력기관, 교육프로그램 and updates the matching parts of the page.
    If the sheet is not connected or cannot be read, the content already in the page stays as it is. */
 (function () {
   'use strict';
@@ -206,6 +206,73 @@
     window.FMRIHero.set(list, sec);
   }
 
+  /* ---------- 메인숫자 (home figures) ---------- */
+  function renderFigs(rows) {
+    var list = rows.filter(function (r) { return r['숫자'] && r['설명']; }).slice(0, 4);
+    if (!list.length) return;
+    each('[data-live="figs"]', function (el) {
+      el.innerHTML = list.map(function (r, i) {
+        var n = String(r['숫자']).trim(), sx = String(r['뒤에 붙는 글자'] || '').trim(), isNum = /^\d+$/.test(n);
+        return '<li class="f' + i + '"><b' + (isNum ? ' data-count="' + esc(n) + '" data-suffix="' + esc(sx) + '"' : '') + '>' + esc(n + sx) + '</b>' +
+          '<span>' + bi(r['설명'], r['설명(영문)']) + '</span></li>';
+      }).join('');
+    });
+  }
+
+  /* ---------- 연혁 (history) ---------- */
+  function renderHistory(rows) {
+    var list = rows.filter(function (r) { return r['날짜'] && r['내용']; });
+    if (!list.length) return;
+    each('[data-live="history"]', function (el) {
+      el.innerHTML = list.map(function (r) {
+        return '<li><b>' + bi(r['날짜'], r['날짜(영문)']) + '</b><span>' + bi(r['내용'], r['내용(영문)']) + '</span></li>';
+      }).join('');
+    });
+  }
+
+  /* ---------- 산하센터 (affiliated centers) ---------- */
+  function renderCenters(rows) {
+    var list = rows.filter(function (r) { return r['센터명']; });
+    if (!list.length) return;
+    each('[data-live="centers"]', function (el) {
+      el.innerHTML = list.map(function (r) {
+        var ind = /민간|산업|기업|ind/i.test(r['구분'] || '');
+        return '<tr><td><strong>' + bi(r['센터명'], r['센터명(영문)']) + '</strong></td><td>' + bi(r['지원기관'], r['지원기관(영문)']) + '</td>' +
+          '<td>' + bi(r['역할'], r['역할(영문)']) + '</td><td><span class="tag tag-' + (ind ? 'ind' : 'gov') + '">' +
+          (ind ? bi('민간지원', 'Industry') : bi('정부지원', 'Government')) + '</span></td></tr>';
+      }).join('');
+    });
+  }
+
+  /* ---------- 협력기관 (sponsors and partners, grouped by 구분 in sheet order) ---------- */
+  function renderPartners(rows) {
+    var groups = [], byKey = {};
+    rows.forEach(function (r) {
+      if (!r['기관명']) return;
+      var k = r['구분'] || '기타';
+      if (!byKey[k]) { byKey[k] = { ko: k, en: r['구분(영문)'], items: [] }; groups.push(byKey[k]); }
+      if (!byKey[k].en && r['구분(영문)']) byKey[k].en = r['구분(영문)'];
+      byKey[k].items.push(r);
+    });
+    if (!groups.length) return;
+    each('[data-live="partners"]', function (el) {
+      el.innerHTML = groups.map(function (g) {
+        return '<h3>' + bi(g.ko, g.en) + '</h3><ul>' + g.items.map(function (r) { return '<li>' + bi(r['기관명'], r['기관명(영문)']) + '</li>'; }).join('') + '</ul>';
+      }).join('');
+    });
+  }
+
+  /* ---------- 교육프로그램 (education programs) ---------- */
+  function renderPrograms(rows) {
+    var list = rows.filter(function (r) { return r['프로그램명']; });
+    if (!list.length) return;
+    each('[data-live="programs"]', function (el) {
+      el.innerHTML = list.map(function (r) {
+        return '<li><b>' + bi(r['프로그램명'], r['프로그램명(영문)']) + '</b>' + (r['설명'] ? '<span>' + bi(r['설명'], r['설명(영문)']) + '</span>' : '') + '</li>';
+      }).join('');
+    });
+  }
+
   var T = C.tabs || {};
   function run(tab, required, fn, needed) {
     if (needed && !document.querySelector(needed)) return;
@@ -216,4 +283,9 @@
   run(T.members || '구성원', ['연구실', '박사과정', '석사과정'], renderMembers, '[data-live-field="total"],[data-live-field="comp"]');
   run(T.faculty || '교수정보', ['연구실', '이름'], renderFaculty, '[data-live-lab]');
   run(T.hero || '메인사진', ['게시', '사진 링크'], renderHero, '.hero .slides');
+  run(T.figs || '메인숫자', ['숫자', '설명'], renderFigs, '[data-live="figs"]');
+  run(T.history || '연혁', ['날짜', '내용'], renderHistory, '[data-live="history"]');
+  run(T.centers || '산하센터', ['센터명', '지원기관'], renderCenters, '[data-live="centers"]');
+  run(T.partners || '협력기관', ['구분', '기관명'], renderPartners, '[data-live="partners"]');
+  run(T.programs || '교육프로그램', ['프로그램명'], renderPrograms, '[data-live="programs"]');
 })();
