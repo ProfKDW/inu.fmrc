@@ -191,7 +191,7 @@ lab_cards = ''.join(
 
 page('index.html', ('홈', 'Home'), f'''
 <section class="hero">
-  <img src="{IMG}hero.jpg" srcset="{IMG}hero-1600.jpg 1600w, {IMG}hero.jpg 2400w" sizes="100vw" alt="분해된 영구자석 전동기와 자속밀도 해석 결과를 표현한 3D 이미지 (3D rendering of an exploded permanent-magnet motor with its flux-density analysis)">
+  <img src="{IMG}hero.jpg?v={ver("assets/img/hero.jpg")}" srcset="{IMG}hero-1600.jpg?v={ver("assets/img/hero-1600.jpg")} 1600w, {IMG}hero.jpg?v={ver("assets/img/hero.jpg")} 2400w" sizes="100vw" alt="전동화 코어에서 전기차, 휴머노이드 로봇, AMR, 드론, 인공위성으로 에너지가 흐르는 모습을 표현한 3D 이미지 (3D rendering of an electrification core powering an EV, a humanoid robot, an AMR, a drone and a satellite)">
   <div class="wrap"><div class="hero-box">
     {EMBLEM_SEAL}
     <h1>{t("미래 모빌리티의 최첨단<br>전동화 기술을 선도하는<span class=\"l2\">인천대학교 퓨처모빌리티연구소</span>",
