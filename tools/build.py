@@ -240,7 +240,7 @@ orbit_labs = ''.join(
     f'<span class="ph">{img(L["hero"], "")}</span><b>{L["abbr"]}</b><span class="d">{t(*L["short"])}</span></a>' for L in LABS)
 
 FIGS = [('5', '', ('교수 연구실', 'Laboratories')), ('5', '', ('산하 센터', 'Affiliated centers')),
-        ('50', '+', ('참여 연구 인력', 'Researchers')), ('21', '', ('부트캠프 참여기업', 'Bootcamp companies'))]
+        ('50', '+', ('참여 연구 인력', 'Researchers')), ('21', '', ('참여 기업', 'Partner companies'))]
 figs = ''.join(f'<li class="f{i}"><b data-count="{n}" data-suffix="{sx}">{n}{sx}</b><span>{t(*lb)}</span></li>' for i, (n, sx, lb) in enumerate(FIGS))
 
 page('index.html', ('홈', 'Home'), f'''
@@ -259,8 +259,8 @@ page('index.html', ('홈', 'Home'), f'''
 
 <section class="dark" id="about-inst"><div class="wrap">
   <p class="statement" data-reveal>{t(
-    "다섯 연구실과 50명 이상의 연구 인력이 <br>전동기 설계부터 구동·제어, 전력변환, <br>고전력 펄스·전자기 보호까지 <br>전동화 전주기를 함께 연구합니다.",
-    "Five laboratories and more than fifty researchers <br>work across the full electrification chain: <br>machine design, drive and control, <br>power conversion and electromagnetic protection.")}</p>
+    "전동기 설계부터 구동·제어, 전력변환, <br>고전력 펄스·전자기 보호까지 <br>전동화 전주기를 함께 연구합니다.",
+    "From machine design to drive and control, <br>power conversion, high-power pulse and electromagnetic protection, <br>we research the full electrification chain together.")}</p>
   <div class="figs-wrap" data-reveal>
     {stator_dots()}
     <ul class="figs2">{figs}</ul>
