@@ -47,11 +47,9 @@ def f_comp(L): return lf(L['id'], 'comp', members_comp(L['id']))
 
 def lablinks(ids): return ', '.join(f'<a href="lab-{i}.html">{lab(i)["abbr"]}</a>' for i in ids)
 
-EMBLEM = ('<svg class="emblem" viewBox="0 0 46 52" aria-hidden="true">'
-          '<path d="M23 1 L44 7 V25 C44 38 34 47 23 51 C12 47 2 38 2 25 V7 Z" fill="#123E8C"/>'
-          '<path d="M23 4.5 L41 9.6 V25 C41 36 32.6 43.8 23 47.4 C13.4 43.8 5 36 5 25 V9.6 Z" fill="none" stroke="#F2B705" stroke-width="1.2"/>'
-          '<circle cx="23" cy="25" r="11" fill="none" stroke="#F2B705" stroke-width="3" stroke-dasharray="6.2 2.4"/>'
-          '<circle cx="23" cy="25" r="4.6" fill="#fff"/></svg>')
+EMBLEM_MARK = '<img class="emblem" src="assets/img/emblem/mark-color.svg" alt="" width="64" height="64">'
+EMBLEM_SEAL = '<img class="emblem" src="assets/img/emblem/seal-color.svg" alt="퓨처모빌리티연구소 엠블럼" width="320" height="320">'
+EMBLEM_SEAL_REV = '<img class="emblem" src="assets/img/emblem/seal-color.svg" alt="" width="320" height="320">'
 CHEV = '<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7 8.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 
 NAV = [
@@ -92,7 +90,7 @@ def header(active):
   </div>
 </div></div>
 <header class="head"><div class="wrap">
-  <a class="brand" href="index.html">{EMBLEM}
+  <a class="brand" href="index.html">{EMBLEM_MARK}
     <span><span class="site-name">{t("퓨처모빌리티연구소", "Future Mobility Research Institute")}</span>
     <span class="site-sub">{t("인천대학교 Future Mobility Research Institute", "Incheon National University")}</span></span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">{t("메뉴", "Menu")}</button>
@@ -102,7 +100,7 @@ def header(active):
 
 FOOTER = f'''<footer class="foot"><div class="wrap">
   <div class="foot-grid">
-    <div class="fb">{EMBLEM}<b>{t("인천대학교<br>퓨처모빌리티연구소", "Future Mobility Research Institute<br>Incheon National University")}</b></div>
+    <div class="fb">{EMBLEM_SEAL_REV}<b>{t("인천대학교<br>퓨처모빌리티연구소", "Future Mobility Research Institute<br>Incheon National University")}</b></div>
     <div><h4>{t("바로가기", "Other links")}</h4><ul>
       <li><a href="labs.html">{t("연구실", "Laboratories")}</a></li>
       <li><a href="news.html">{t("소식", "News")}</a></li>
@@ -139,7 +137,9 @@ def page(fn, title, body, active='', crumbs=None, intro=None):
 <meta property="og:description" content="{DESC}">
 <meta property="og:image" content="assets/img/hero-1600.jpg">
 <meta name="theme-color" content="#123E8C">
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -185,7 +185,7 @@ page('index.html', ('홈', 'Home'), f'''
 <section class="hero">
   <img src="{IMG}hero.jpg" srcset="{IMG}hero-1600.jpg 1600w, {IMG}hero.jpg 2400w" sizes="100vw" alt="분해된 영구자석 전동기와 자속밀도 해석 결과를 표현한 3D 이미지 (3D rendering of an exploded permanent-magnet motor with its flux-density analysis)">
   <div class="wrap"><div class="hero-box">
-    {EMBLEM}
+    {EMBLEM_SEAL}
     <h1>{t("미래 모빌리티의 최첨단<br>전동화 기술을 선도하는<span class=\"l2\">인천대학교 퓨처모빌리티연구소</span>",
            "Leading advanced electrification technology for future mobility<span class=\"l2\">INU Future Mobility Research Institute</span>")}</h1>
   </div></div>
@@ -402,7 +402,7 @@ page('contact.html', ('연락처·오시는 길', 'Contact and Directions'), f''
     <p><a class="arrow-link" href="https://www.google.com/maps/search/?api=1&query=Incheon+National+University" target="_blank" rel="noopener">{t("지도에서 보기", "Open in Google Maps")}</a></p></section>
 </div></div>''', active='about', crumbs=[('about.html', ('연구소 소개', 'About Us'))])
 
-(ROOT / 'assets/img/favicon.svg').write_text(EMBLEM.replace('<svg class="emblem"', '<svg xmlns="http://www.w3.org/2000/svg"').replace(' aria-hidden="true"', ''), encoding='utf-8')
+# favicon files (favicon.svg / .ico / apple-touch-icon.png) are copies of the final emblem mark
 import json
 cfg = {'sheetId': SHEET_ID, 'tabs': {'news': '소식', 'seminars': '세미나', 'members': '구성원', 'faculty': '교수정보'},
        'labs': {L['id']: {'abbr': L['abbr'], 'img': IMG + L['hero']} for L in LABS} | {'inst': {'abbr': '연구소', 'img': IMG + 'hero-1600.jpg'}}}
