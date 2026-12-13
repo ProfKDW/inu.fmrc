@@ -1,0 +1,2235 @@
+{
+ "사용 안내": {
+  "head": [
+   "탭",
+   "홈페이지 위치",
+   "작성 방법"
+  ],
+  "rows": [
+   [
+    "홈_기본정보",
+    "홈 첫 화면 문구, 검은 영역 문장, 전주기 설명, 마무리 문구",
+    "내용(국문)과 내용(영문)만 고칩니다. 줄바꿈은 셀 안에서 Alt+Enter(맥은 Option+Enter)."
+   ],
+   [
+    "홈_메인사진",
+    "홈 첫 화면 사진 슬라이드",
+    "게시가 Y인 사진만 순서대로 보입니다. 사진은 구글 드라이브 공유 링크."
+   ],
+   [
+    "홈_메인숫자",
+    "홈 검은 영역의 숫자 4개",
+    "숫자, 뒤에 붙는 글자, 설명."
+   ],
+   [
+    "참여안내_기본정보",
+    "참여 안내 페이지 문구, 협력 문의 이메일",
+    ""
+   ],
+   [
+    "참여안내_협력방식",
+    "참여 안내 > 기업 협력의 협력 방식 상자",
+    "같은 구분끼리 한 상자로 묶입니다. 한 행이 한 항목입니다."
+   ],
+   [
+    "참여안내_강점",
+    "참여 안내 > 기업 협력 아래 세 칸",
+    "제목과 설명."
+   ],
+   [
+    "연구_기본정보",
+    "연구 분야·연구실 페이지 첫 소개 문구",
+    ""
+   ],
+   [
+    "연구_연구분야",
+    "연구 분야 페이지의 네 분야",
+    "같은 분야끼리 묶이고, 한 행이 한 항목입니다. 연구실·사진 링크는 분야의 첫 행에 씁니다."
+   ],
+   [
+    "연구_적용분야",
+    "연구 분야 > 적용 분야",
+    ""
+   ],
+   [
+    "연구_연구인프라",
+    "연구 분야 > 연구 인프라",
+    "사진 링크는 드라이브 공유 링크 또는 facility.jpg 같은 파일 이름."
+   ],
+   [
+    "연구_산학협력역량",
+    "연구 분야 > 산학 협력 역량 표",
+    "연구실은 EM Lab, IPCL처럼 약칭을 쉼표로 구분합니다."
+   ],
+   [
+    "연구_연구실",
+    "연구실 이름·분야·소개·대표 사진 (홈, 연구실 목록, 연구실 페이지)",
+    "연구실 칸은 약칭(EM Lab, IPCL, ECCC, HPP Lab, ECSL)을 그대로 둡니다."
+   ],
+   [
+    "연구_연구실상세",
+    "각 연구실 페이지의 연구 방향, 대표 연구, 사진, 주요 논문, 연구 성과, 기타, 연구 인프라",
+    "구분 칸으로 영역을 정하고 한 행에 한 항목을 씁니다. 대표 연구는 묶음(과제명)·부제로, 연구 성과는 묶음에 숫자를 씁니다."
+   ],
+   [
+    "행사_기본정보",
+    "행사 페이지 안내 문구",
+    ""
+   ],
+   [
+    "행사_세미나",
+    "홈·행사 페이지의 세미나",
+    "게시가 TRUE인 행만 보입니다."
+   ],
+   [
+    "행사_교육프로그램",
+    "홈·행사 페이지의 교육 프로그램",
+    ""
+   ],
+   [
+    "소식_소식",
+    "홈(최신 5건)과 소식 페이지",
+    "게시가 TRUE인 행만 보입니다."
+   ],
+   [
+    "연구소소개_기본정보",
+    "연구소 소개 미션 문장, 인사말, 연구소장, 사진 설명 등",
+    ""
+   ],
+   [
+    "연구소소개_미션",
+    "연구소 소개 > 미션 네 칸",
+    ""
+   ],
+   [
+    "연구소소개_연혁",
+    "연구소 소개 > 연혁",
+    "위에서부터 순서대로 보입니다."
+   ],
+   [
+    "연구소소개_교수진",
+    "교수진 페이지, 연구실 페이지, 연락처 표",
+    "이름, 직위, 이메일, 전화, 위치, 웹사이트, 사진, 약력."
+   ],
+   [
+    "연구소소개_구성원",
+    "연구실별 인원 수",
+    "박사과정·석사과정·학부연구생·학생연구원 숫자."
+   ],
+   [
+    "연구소소개_산하센터",
+    "산하 센터 표",
+    "구분: 정부지원 또는 민간지원."
+   ],
+   [
+    "연구소소개_협력기관",
+    "홈과 센터 페이지의 지원·협력 기관",
+    "같은 구분끼리 묶입니다."
+   ],
+   [
+    "연구소소개_연락처",
+    "연락처 페이지와 모든 페이지 바닥글의 주소·전화·이메일",
+    ""
+   ],
+   [
+    ""
+   ],
+   [
+    "공통",
+    "(영문) 칸",
+    "영어 화면(ENG)에 나옵니다. 비워 두면 국문이 보입니다."
+   ],
+   [
+    "공통",
+    "탭 이름과 1행 제목",
+    "바꾸지 마세요. 홈페이지가 이 이름으로 내용을 찾습니다."
+   ],
+   [
+    "공통",
+    "빈 탭",
+    "행이 하나도 없으면 홈페이지에 들어 있는 기본 내용이 보입니다."
+   ]
+  ]
+ },
+ "홈_기본정보": {
+  "head": [
+   "항목",
+   "내용",
+   "내용(영문)"
+  ],
+  "rows": [
+   [
+    "첫 화면 소제목",
+    "미래 모빌리티의 최첨단 전동화 기술을 선도하는",
+    "Leading advanced electrification technology for future mobility"
+   ],
+   [
+    "첫 화면 제목",
+    "인천대학교<br>퓨처모빌리티연구소",
+    "INU Future Mobility<br>Research Institute"
+   ],
+   [
+    "첫 화면 설명",
+    "전동기 설계부터 구동·제어, 전력변환, 전자기 보호까지 전기차·로봇·UAM을 움직이는 전동화 기술을 연구합니다.",
+    "From machine design to drive control, power conversion and electromagnetic protection: the electrification technology that moves EVs, robots and UAM."
+   ],
+   [
+    "소개 문장",
+    "전동기 설계부터 구동·제어, 전력변환, <br>고전력 펄스·전자기 보호까지 <br>전동화 전주기를 함께 연구합니다.",
+    "From machine design to drive and control, <br>power conversion, high-power pulse and electromagnetic protection, <br>we research the full electrification chain together."
+   ],
+   [
+    "전주기 제목",
+    "하나의 연구소에서 잇는<br>전동화 전주기",
+    "The full electrification chain,<br>in one institute"
+   ],
+   [
+    "전주기 설명",
+    "2024년 12월 정부와 산업계의 지원으로 개소한 전동 구동·미래 모빌리티 대학 연구거점입니다. 전기차, 자율주행차, PAV, UAM, 로봇을 위한 기술을 개발해 산업계로 이전하고, 학부부터 박사과정까지 미래차 R&D 인재를 양성합니다.",
+    "Opened in December 2024 with government and industry support, the Institute is a university hub for electric drive systems and future mobility. We develop and transfer technology for EVs, autonomous vehicles, PAV, UAM and robots, and train R&D talent from the undergraduate level through the Ph.D."
+   ],
+   [
+    "마무리 문구",
+    "전동화 기술로 미래 모빌리티를 앞당기는 인천대학교 퓨처모빌리티연구소가 함께합니다.",
+    "Bringing future mobility closer through electrification, at Incheon National University."
+   ]
+  ]
+ },
+ "참여안내_협력방식": {
+  "head": [
+   "구분",
+   "구분(영문)",
+   "내용",
+   "내용(영문)"
+  ],
+  "rows": [
+   [
+    "공동연구센터",
+    "Joint research centers",
+    "GMB코리아: 차량용 모터구동 공동연구센터",
+    "GMB Korea: Vehicle Motor Drive Joint Research Center"
+   ],
+   [
+    "공동연구센터",
+    "Joint research centers",
+    "다보코퍼레이션: 전력전자 공동연구센터",
+    "Dabo Corporation: Power Electronics Joint Research Center"
+   ],
+   [
+    "공동연구센터",
+    "Joint research centers",
+    "현대자동차: 전동화시스템 공동연구실",
+    "Hyundai Motor: Electrification System Joint Research Lab"
+   ],
+   [
+    "정부지원 사업",
+    "Government programs",
+    "지역산업지능화 혁신연구센터 (IITP)",
+    "Regional Industry Intelligence Innovation Research Center (IITP)"
+   ],
+   [
+    "정부지원 사업",
+    "Government programs",
+    "미래자동차융합 혁신센터 (KIAT)",
+    "Future Automotive Convergence Innovation Center (KIAT)"
+   ],
+   [
+    "정부지원 사업",
+    "Government programs",
+    "정부·기업 과제 50건 이상",
+    "50+ government and company R&D projects"
+   ],
+   [
+    "위탁·공동 R&D",
+    "Contract and joint R&D",
+    "현대자동차: OBC/LDC 통합, 연료전지 EIS 컨버터",
+    "Hyundai Motor: OBC/LDC integration, fuel-cell EIS converter"
+   ],
+   [
+    "위탁·공동 R&D",
+    "Contract and joint R&D",
+    "현대케피코: 2.4 kW LDC, 다보: 30 kW DC/DC",
+    "Hyundai KEFICO: 2.4 kW LDC; Dabo: 30 kW DC/DC"
+   ],
+   [
+    "위탁·공동 R&D",
+    "Contract and joint R&D",
+    "로봇 관절·AFM·냉매 구동 과제 (2026)",
+    "Robot-joint, AFM and refrigerant-drive projects (2026)"
+   ],
+   [
+    "인재 양성과 기술이전",
+    "Talent and technology transfer",
+    "학부 3·4학년과 석·박사 대상 현장캠퍼스",
+    "Company field campuses for years 3–4 and M.S./Ph.D. students"
+   ],
+   [
+    "인재 양성과 기술이전",
+    "Talent and technology transfer",
+    "모빌리티 인재 부트캠프: 참여기업 21개사",
+    "Mobility talent bootcamp with 21 participating companies"
+   ]
+  ]
+ },
+ "참여안내_강점": {
+  "head": [
+   "제목",
+   "제목(영문)",
+   "설명",
+   "설명(영문)"
+  ],
+  "rows": [
+   [
+    "전주기 역량",
+    "Full-chain coverage",
+    "전동기, 구동, 변환, 보호 전문성을 한 연구소에서 확보하고 있습니다.",
+    "Motor, drive, converter and protection expertise within one institute."
+   ],
+   [
+    "산업계 검증",
+    "Industry-proven",
+    "자동차·전력전자 기업과 공동연구센터를 운영하고 수탁과제를 수행하고 있습니다.",
+    "Existing joint centers and funded projects with automotive and power-electronics companies."
+   ],
+   [
+    "리더십과 경력",
+    "Leadership credentials",
+    "IEEE Fellow 연구소장과 현대, LG, 삼성, Siemens, KERI, KETI 경력의 교수진이 참여합니다.",
+    "An IEEE Fellow director, and principal investigators with Hyundai, LG, Samsung, Siemens, KERI and KETI backgrounds."
+   ]
+  ]
+ },
+ "참여안내_기본정보": {
+  "head": [
+   "항목",
+   "내용",
+   "내용(영문)"
+  ],
+  "rows": [
+   [
+    "학생 지원 안내",
+    "학부연구생, 석사, 박사, 석박통합 과정으로 참여할 수 있습니다. 관심 있는 연구실 책임교수에게 직접 연락해 주세요.",
+    "Students join as undergraduate researchers or as M.S., Ph.D. and combined-program students. Please contact the principal investigator of the laboratory you are interested in."
+   ],
+   [
+    "학생 추가 안내",
+    "학부 3·4학년과 대학원생은 참여기업 현장캠퍼스 교육과 미래차 인력양성 프로그램에도 참여할 수 있습니다.",
+    "Undergraduates in years 3–4 and graduate students can also take part in company field-campus education and the future-mobility talent programs."
+   ],
+   [
+    "기업 협력 안내",
+    "공동연구센터, 정부과제, 위탁·공동 R&D, 인재양성 등 검증된 방식으로 협력합니다. 연구실 구성이 서로 보완적이어서 전동기, 구동, 변환, 보호에 걸친 과제를 하나의 연구소에서 대응할 수 있습니다.",
+    "We work with industry and government through proven formats: joint research centers, funded programs, contract and joint R&D, and talent programs. Because the laboratories complement one another, one partner can address machine, drive, converter and protection questions within a single institute."
+   ],
+   [
+    "협력 문의 이메일",
+    "jinhur@inu.ac.kr",
+    ""
+   ],
+   [
+    "소개 문구",
+    "학생, 기업, 방문자를 위한 참여 안내입니다.",
+    "How students, industry partners and visitors can work with the Institute."
+   ]
+  ]
+ },
+ "연구_연구분야": {
+  "head": [
+   "분야",
+   "분야(영문)",
+   "연구실",
+   "내용",
+   "내용(영문)",
+   "사진 링크"
+  ],
+  "rows": [
+   [
+    "전동기 설계와 다물리 해석",
+    "Machine design and multiphysics analysis",
+    "ECSL, EM Lab",
+    "PM, 축자속, 페라이트, PMa-SynRM, 유도전동기 설계",
+    "PM, axial-flux, ferrite, PMa-SynRM and induction motor design",
+    "em-1.jpg"
+   ],
+   [
+    "전동기 설계와 다물리 해석",
+    "Machine design and multiphysics analysis",
+    "ECSL, EM Lab",
+    "감자, 열, CFD 유냉 해석",
+    "Demagnetization, thermal and CFD oil-cooling analysis",
+    ""
+   ],
+   [
+    "전동기 설계와 다물리 해석",
+    "Machine design and multiphysics analysis",
+    "ECSL, EM Lab",
+    "IPMSM, 리니어 서보모터",
+    "IPMSM and linear servo motors",
+    ""
+   ],
+   [
+    "구동·제어와 고장진단",
+    "Drive, control and fault diagnosis",
+    "ECCC, EM Lab",
+    "Single-shunt, 센서리스 PMSM 구동",
+    "Single-shunt and sensorless PMSM drives",
+    "eccc-3.jpg"
+   ],
+   [
+    "구동·제어와 고장진단",
+    "Drive, control and fault diagnosis",
+    "ECCC, EM Lab",
+    "Open-end winding, 고장허용 제어",
+    "Open-end winding and fault-tolerant control",
+    ""
+   ],
+   [
+    "구동·제어와 고장진단",
+    "Drive, control and fault diagnosis",
+    "ECCC, EM Lab",
+    "고장진단, 축전압 저감",
+    "Fault diagnosis and shaft-voltage mitigation",
+    ""
+   ],
+   [
+    "전력변환과 충전",
+    "Power conversion and charging",
+    "IPCL, ECCC",
+    "OBC, LDC, DC/DC 컨버터, 평면형 자성체",
+    "On-board charger, LDC and DC/DC converters; planar magnetics",
+    "ipcl-3.jpg"
+   ],
+   [
+    "전력변환과 충전",
+    "Power conversion and charging",
+    "IPCL, ECCC",
+    "손실·열해석, V2X 제어",
+    "Loss and thermal analysis; V2X control",
+    ""
+   ],
+   [
+    "전력변환과 충전",
+    "Power conversion and charging",
+    "IPCL, ECCC",
+    "전기차 충전기, HIL 연구",
+    "EV charger and HIL research",
+    ""
+   ],
+   [
+    "고전력 펄스와 보호",
+    "High-power pulse and protection",
+    "HPP Lab",
+    "풍력발전기 낙뢰 부착 및 보호",
+    "Lightning attachment and protection for wind turbines",
+    "hpp-1.jpg"
+   ],
+   [
+    "고전력 펄스와 보호",
+    "High-power pulse and protection",
+    "HPP Lab",
+    "EMP, 마이크로파 전력 제한기",
+    "EMP and microwave power limiters",
+    ""
+   ],
+   [
+    "고전력 펄스와 보호",
+    "High-power pulse and protection",
+    "HPP Lab",
+    "반도체, 고전력 시스템",
+    "Semiconductor and high-power systems",
+    ""
+   ]
+  ]
+ },
+ "연구_적용분야": {
+  "head": [
+   "내용",
+   "내용(영문)"
+  ],
+  "rows": [
+   [
+    "xEV 구동전동기",
+    "xEV traction motors"
+   ],
+   [
+    "전기차 충전·LDC",
+    "EV charging and LDC"
+   ],
+   [
+    "휴머노이드·모바일 로봇",
+    "Humanoid and mobile robots"
+   ],
+   [
+    "해상풍력·낙뢰",
+    "Offshore wind and lightning"
+   ],
+   [
+    "연료전지·신재생 전력",
+    "Fuel-cell and renewable power"
+   ],
+   [
+    "AI 데이터센터",
+    "AI data centers"
+   ],
+   [
+    "군수·항공기 고장허용",
+    "Military and aircraft fault tolerance"
+   ]
+  ]
+ },
+ "연구_연구인프라": {
+  "head": [
+   "제목",
+   "제목(영문)",
+   "설명",
+   "설명(영문)",
+   "연구실",
+   "사진 링크"
+  ],
+  "rows": [
+   [
+    "ANSYS 다물리 해석 실습실",
+    "ANSYS multiphysics computing lab",
+    "설계 워크스테이션 20대와 해석 서버 7대로 전자기·열·CFD·구조 연성 해석을 수행합니다.",
+    "Twenty design workstations and seven analysis servers for coupled electromagnetic, thermal, CFD and structural analysis.",
+    "ECSL",
+    "facility.jpg"
+   ],
+   [
+    "전동기·전력변환 시험 설비",
+    "Motor and power converter test bench",
+    "DC·AC 전원, 전자부하, 전력분석기로 구동 특성과 효율을 평가합니다.",
+    "DC and AC supplies, electronic loads and power analyzers for drive characterization and efficiency testing.",
+    "IPCL",
+    "equip.jpg"
+   ],
+   [
+    "로봇 액추에이터 구동 시험",
+    "Robotic actuator drive testing",
+    "보행로봇 관절과 로봇 핸드용 다축 드라이버를 개발·검증합니다.",
+    "Development and validation of multi-axis drives for walking-robot joints and robotic hands.",
+    "ECCC",
+    "robot-actuator.jpg"
+   ],
+   [
+    "고전압·플라즈마 실험 장치",
+    "High-voltage and plasma apparatus",
+    "부분방전, 플라즈마 방전, EMP 측정을 위한 실험 설비를 자체 구축했습니다.",
+    "In-house apparatus for partial discharge, plasma discharge and EMP measurements.",
+    "HPP Lab",
+    "hpp-setup.jpg"
+   ],
+   [
+    "해석 서버",
+    "Analysis servers",
+    "대규모 전자기장·열 해석을 위한 계산 자원입니다.",
+    "Computing resources for large electromagnetic and thermal simulations.",
+    "ECSL",
+    "servers.jpg"
+   ]
+  ]
+ },
+ "연구_산학협력역량": {
+  "head": [
+   "협력 수요",
+   "협력 수요(영문)",
+   "연구실",
+   "제공 역량",
+   "제공 역량(영문)"
+  ],
+  "rows": [
+   [
+    "EV·로봇 전동기 설계, 시작품 제작, 신뢰성",
+    "EV and robot motor design, prototyping and reliability",
+    "ECSL, EM Lab",
+    "PM·축자속·페라이트·PMa-SynRM·유도전동기 설계, 다물리 FEA(감자·열·CFD·성형), 유냉식 전동기 시험대, IPMSM·리니어 서보모터 해석",
+    "PM, axial-flux, ferrite, PMa-SynRM and induction motor design; multiphysics FEA (demagnetization, thermal, CFD, forming); oil-cooled motor bench; IPMSM and linear servo motor analysis"
+   ],
+   [
+    "모터 구동 전자장치, 센서 절감, 고장허용",
+    "Motor drive electronics, sensor reduction and fault tolerance",
+    "ECCC, EM Lab",
+    "Single-shunt·센서리스 구동, Open-end winding·고장허용 제어, 로봇 관절·AFM 인버터, HIL, 레졸버 기반 고장진단, 축전압 저감",
+    "Single-shunt and sensorless drives, open-end winding and fault-tolerant control, robot-joint and AFM inverters, HIL, resolver-based fault diagnosis, shaft-voltage mitigation"
+   ],
+   [
+    "차량용 충전기, LDC, DC/DC, 급속 충전",
+    "On-board charger, LDC, DC/DC and fast charging",
+    "IPCL, ECCC",
+    "OBC/LDC 통합, 평면형 자성체, 30 kW 양방향 DC/DC, 연료전지 EIS 컨버터, 손실·열해석, V2X 제어, 전기차 충전기·HIL",
+    "OBC/LDC integration, planar magnetics, 30 kW bidirectional DC/DC, fuel-cell EIS converters, loss and thermal analysis, V2X control, EV charger and HIL"
+   ],
+   [
+    "낙뢰·EMP·마이크로파 보호",
+    "Lightning, EMP and microwave protection",
+    "HPP Lab",
+    "풍력 낙뢰 부착·보호, 서지보호장치, 플라즈마/다이오드 기반 마이크로파·EM 펄스 제한기, 유도전압 평가",
+    "Lightning attachment and protection for wind turbines, surge protection devices, plasma- and diode-based microwave and EM-pulse limiters, induced-voltage evaluation"
+   ],
+   [
+    "인재 양성 및 공동연구센터",
+    "Talent pipeline and joint labs",
+    "연구소",
+    "학부·대학원생 대상 참여기업 현장캠퍼스 교육, GMB코리아·다보코퍼레이션·현대자동차 공동연구센터 및 연구실 운영",
+    "Company field-campus education for undergraduate and graduate students; joint research centers with GMB Korea, Dabo and Hyundai Motor"
+   ]
+  ]
+ },
+ "연구_기본정보": {
+  "head": [
+   "항목",
+   "내용",
+   "내용(영문)"
+  ],
+  "rows": [
+   [
+    "연구 분야 소개",
+    "전동화 시스템은 전동기, 구동 회로, 전력변환, 보호가 하나로 이어져야 완성됩니다. 다섯 연구실이 이 전주기를 네 분야로 나누어 연구합니다.",
+    "An electrified system works only when the machine, its drive, the power converter and its protection are designed together. Our five laboratories cover this chain in four areas."
+   ],
+   [
+    "연구실 소개",
+    "각 연구실은 산업계 또는 국책연구소 경력을 가진 책임교수가 이끌며, 기업 과제를 활발히 수행하고 있습니다.",
+    "Each laboratory is led by a professor with industry or national-laboratory experience and an active portfolio of partner-funded projects."
+   ]
+  ]
+ },
+ "연구_연구실": {
+  "head": [
+   "연구실",
+   "연구실명",
+   "연구실명(영문)",
+   "분야",
+   "분야(영문)",
+   "소개",
+   "소개(영문)",
+   "대표 사진"
+  ],
+  "rows": [
+   [
+    "EM Lab",
+    "에너지 메카트로닉스 연구실",
+    "Energy Mechatronics Laboratory",
+    "전동기 설계·고장진단",
+    "Machine design and fault diagnosis",
+    "자동차·산업용 구동시스템을 위한 전동기 설계와 해석, 고장진단을 연구합니다.",
+    "Electric machine design, analysis and fault diagnosis for automotive and industrial drive systems.",
+    "lab-em.jpg"
+   ],
+   [
+    "IPCL",
+    "INU 전력변환연구실",
+    "INU Power Conversion Laboratory",
+    "충전기·DC/DC 컨버터",
+    "Chargers and DC/DC converters",
+    "전기차 충전, 연료전지, 태양광, ESS에 쓰이는 전력변환장치의 설계와 제어를 연구합니다.",
+    "Power-electronics converters and control for EV charging, fuel-cell, solar, ESS and AI data-center systems.",
+    "lab-ipcl.jpg"
+   ],
+   [
+    "ECCC",
+    "전기에너지변환 회로 및 제어 연구실",
+    "Electrical Energy Conversion Circuit and Control Laboratory",
+    "모터 구동 인버터·제어",
+    "Motor-drive inverters and control",
+    "전기차와 로봇의 전동기를 구동하는 전력변환 회로와 제어 알고리즘을 연구합니다.",
+    "Power conversion circuits and motor control algorithms for electric vehicles and robots.",
+    "lab-eccc.jpg"
+   ],
+   [
+    "HPP Lab",
+    "고전력 펄스 시스템 연구실",
+    "High Power Pulse System Laboratory",
+    "낙뢰·EMP·플라즈마",
+    "Lightning, EMP and plasma",
+    "풍력 에너지와 전자기 보호를 위한 고전압, 낙뢰, EMP, 마이크로파 기술을 연구합니다.",
+    "High-voltage, lightning, EMP and microwave technologies for wind energy and electromagnetic protection.",
+    "lab-hpp.jpg"
+   ],
+   [
+    "ECSL",
+    "에너지변환시스템 연구실",
+    "Energy Conversion System Laboratory",
+    "고출력밀도 전동기·다물리 해석",
+    "High-power-density motors, multiphysics",
+    "전기차와 로봇용 고출력밀도 전동기의 최적설계, 다물리 해석, 시험을 수행합니다.",
+    "Optimal design, multiphysics analysis and testing of high-power-density motors for EVs and robots.",
+    "lab-ecsl.jpg"
+   ]
+  ]
+ },
+ "연구_연구실상세": {
+  "head": [
+   "연구실",
+   "구분",
+   "묶음",
+   "묶음(영문)",
+   "부제",
+   "부제(영문)",
+   "내용",
+   "내용(영문)",
+   "사진 링크"
+  ],
+  "rows": [
+   [
+    "EM Lab",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "전동기 설계 및 해석",
+    "Design and analysis of electric machines",
+    ""
+   ],
+   [
+    "EM Lab",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "전동기 고장진단 및 검출",
+    "Electric motor fault diagnosis and detection",
+    ""
+   ],
+   [
+    "EM Lab",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "자동차용 전동시스템과 전기구동시스템",
+    "Automotive electric drive systems",
+    ""
+   ],
+   [
+    "EM Lab",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "자동차·로봇용 PM 전동기 설계와 제어, 신구조 전동기",
+    "Design and control of PM motors for vehicles and robots; novel-structure motors",
+    ""
+   ],
+   [
+    "EM Lab",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "축전압 해석 및 저감",
+    "Shaft-voltage analysis and mitigation",
+    ""
+   ],
+   [
+    "EM Lab",
+    "대표 연구",
+    "차량용 구동모터 설계",
+    "Automotive traction motor design",
+    "",
+    "",
+    "IPMSM, WFSM, IM 등 다양한 구동모터",
+    "Traction motors of various types: IPMSM, WFSM, IM and others",
+    ""
+   ],
+   [
+    "EM Lab",
+    "대표 연구",
+    "차량용 구동모터 설계",
+    "Automotive traction motor design",
+    "",
+    "",
+    "FEM과 자기 등가회로를 이용한 전자기 성능 최적화 설계",
+    "Electromagnetic performance optimization using FEM and magnetic equivalent circuits",
+    ""
+   ],
+   [
+    "EM Lab",
+    "대표 연구",
+    "축전압 분석 및 저감",
+    "Shaft-voltage analysis and mitigation",
+    "",
+    "",
+    "AFPM, WFSM, IPMSM 구동모터의 축전압 분석",
+    "Shaft-voltage analysis of AFPM, WFSM and IPMSM traction motors",
+    ""
+   ],
+   [
+    "EM Lab",
+    "대표 연구",
+    "축전압 분석 및 저감",
+    "Shaft-voltage analysis and mitigation",
+    "",
+    "",
+    "FPCB 보드, 실드링, SGR 설계 및 적용",
+    "Design and application of FPCBs, shield rings and SGRs",
+    ""
+   ],
+   [
+    "EM Lab",
+    "대표 연구",
+    "모터 고장진단",
+    "Motor fault diagnosis",
+    "",
+    "",
+    "고장 모니터링을 위한 고장해석과 고장현상 분석",
+    "Fault analysis and characterization for condition monitoring",
+    ""
+   ],
+   [
+    "EM Lab",
+    "대표 연구",
+    "모터 고장진단",
+    "Motor fault diagnosis",
+    "",
+    "",
+    "상태공간 모델, 신호 분석, 데이터(AI) 기반 진단",
+    "Diagnosis using state-space models, signal analysis and data-driven AI",
+    ""
+   ],
+   [
+    "EM Lab",
+    "대표 연구",
+    "로봇 및 전장용 모터 설계",
+    "Motors for robots and automotive electrical systems",
+    "",
+    "",
+    "휴머노이드와 전장용 BLDC·DC 모터의 전자장 성능 최적화",
+    "Electromagnetic optimization of BLDC and DC motors for humanoid robots and vehicle electrical systems",
+    ""
+   ],
+   [
+    "EM Lab",
+    "사진",
+    "",
+    "",
+    "",
+    "",
+    "구동모터 설계",
+    "Traction motor design",
+    "em-1.jpg"
+   ],
+   [
+    "EM Lab",
+    "사진",
+    "",
+    "",
+    "",
+    "",
+    "축전압 해석과 저감 구조",
+    "Shaft-voltage analysis and mitigation structures",
+    "em-2.jpg"
+   ],
+   [
+    "EM Lab",
+    "사진",
+    "",
+    "",
+    "",
+    "",
+    "고장진단",
+    "Fault diagnosis",
+    "em-4.jpg"
+   ],
+   [
+    "EM Lab",
+    "연구 성과",
+    "120+",
+    "120+",
+    "",
+    "",
+    "SCIE 논문",
+    "SCIE journal papers",
+    ""
+   ],
+   [
+    "EM Lab",
+    "연구 성과",
+    "240+",
+    "240+",
+    "",
+    "",
+    "국제학술대회 발표",
+    "International conference papers",
+    ""
+   ],
+   [
+    "EM Lab",
+    "연구 성과",
+    "100+",
+    "100+",
+    "",
+    "",
+    "국책 R&D 과제",
+    "National R&D projects",
+    ""
+   ],
+   [
+    "EM Lab",
+    "연구 성과",
+    "50+",
+    "50+",
+    "",
+    "",
+    "기업 R&D 과제",
+    "Industry R&D projects",
+    ""
+   ],
+   [
+    "EM Lab",
+    "연구 성과",
+    "40+",
+    "40+",
+    "",
+    "",
+    "등록 특허",
+    "Granted patents",
+    ""
+   ],
+   [
+    "EM Lab",
+    "연구 성과",
+    "20+",
+    "20+",
+    "",
+    "",
+    "기술·노하우 이전",
+    "Technology transfers",
+    ""
+   ],
+   [
+    "IPCL",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "전력변환 시스템 설계 및 제어",
+    "Power conversion system design and control",
+    ""
+   ],
+   [
+    "IPCL",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "AC/DC·DC/DC 컨버터, 인버터 토폴로지와 제어",
+    "AC/DC and DC/DC converters; inverter topology and control",
+    ""
+   ],
+   [
+    "IPCL",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "손실·열해석, 자성체 설계",
+    "Power-loss and thermal analysis; magnetics design",
+    ""
+   ],
+   [
+    "IPCL",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "인버터·회생(V2X) 제어",
+    "Inverter and regeneration (V2X) control",
+    ""
+   ],
+   [
+    "IPCL",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "전자기장 해석, 시퀀스·고장진단",
+    "Electromagnetic field analysis; sequence and fault diagnosis",
+    ""
+   ],
+   [
+    "IPCL",
+    "대표 연구",
+    "원가절감형 OBC/LDC 통합회로",
+    "Cost-reduced integrated OBC/LDC circuit",
+    "현대자동차, 2023~현재",
+    "Hyundai Motor, 2023 to present",
+    "차량 탑재형 충전기(OBC)와 저전압 DC-DC(LDC)를 통합한 회로",
+    "Integrated on-board charger and low-voltage DC-DC converter circuit",
+    ""
+   ],
+   [
+    "IPCL",
+    "대표 연구",
+    "원가절감형 OBC/LDC 통합회로",
+    "Cost-reduced integrated OBC/LDC circuit",
+    "현대자동차, 2023~현재",
+    "Hyundai Motor, 2023 to present",
+    "양방향 전력 제어 알고리즘 연구·개발",
+    "Bidirectional power control algorithms",
+    ""
+   ],
+   [
+    "IPCL",
+    "대표 연구",
+    "연료전지 EIS 탑재용 섭동제어 컨버터",
+    "Perturbation-control converter for fuel-cell EIS",
+    "현대자동차, 2024~현재",
+    "Hyundai Motor, 2024 to present",
+    "연료전지 전기화학 임피던스 분광(EIS) 기능 구현",
+    "Enables electrochemical impedance spectroscopy in fuel cells",
+    ""
+   ],
+   [
+    "IPCL",
+    "대표 연구",
+    "연료전지 EIS 탑재용 섭동제어 컨버터",
+    "Perturbation-control converter for fuel-cell EIS",
+    "현대자동차, 2024~현재",
+    "Hyundai Motor, 2024 to present",
+    "200 kW 시제품 설계 검증",
+    "Design validation of a 200 kW prototype",
+    ""
+   ],
+   [
+    "IPCL",
+    "대표 연구",
+    "2.4 kW Active Clamp Forward-Flyback LDC",
+    "2.4 kW active-clamp forward-flyback LDC",
+    "현대케피코, 2024~현재",
+    "Hyundai KEFICO, 2024 to present",
+    "PCB 권선 적용, Two-Trans 기반 고밀도 회로 설계",
+    "PCB winding; high-power-density design with two transformers",
+    ""
+   ],
+   [
+    "IPCL",
+    "대표 연구",
+    "2.4 kW Active Clamp Forward-Flyback LDC",
+    "2.4 kW active-clamp forward-flyback LDC",
+    "현대케피코, 2024~현재",
+    "Hyundai KEFICO, 2024 to present",
+    "관련 논문: 4 kW LDC 통합 평면변압기 (IEEE Access, 2025)",
+    "Related paper: 4 kW LDC with integrated planar transformer (IEEE Access, 2025)",
+    ""
+   ],
+   [
+    "IPCL",
+    "대표 연구",
+    "30 kW급 양방향 급속 충전용 DC/DC 컨버터",
+    "30 kW DC/DC converter for bidirectional fast charging",
+    "다보코퍼레이션, 2024~현재",
+    "Dabo Corporation, 2024 to present",
+    "모듈화 설계로 넓은 출력 전압 범위 대응",
+    "Wide output voltage range through modular design",
+    ""
+   ],
+   [
+    "IPCL",
+    "대표 연구",
+    "30 kW급 양방향 급속 충전용 DC/DC 컨버터",
+    "30 kW DC/DC converter for bidirectional fast charging",
+    "다보코퍼레이션, 2024~현재",
+    "Dabo Corporation, 2024 to present",
+    "전력 반도체 손실 추정 알고리즘 기반 최적화 설계",
+    "Design optimization based on semiconductor loss estimation",
+    ""
+   ],
+   [
+    "IPCL",
+    "사진",
+    "",
+    "",
+    "",
+    "",
+    "통합 자성체 설계",
+    "Integrated magnetics design",
+    "ipcl-1.jpg"
+   ],
+   [
+    "IPCL",
+    "사진",
+    "",
+    "",
+    "",
+    "",
+    "컨버터 시제품",
+    "Converter prototype",
+    "ipcl-3.jpg"
+   ],
+   [
+    "IPCL",
+    "사진",
+    "",
+    "",
+    "",
+    "",
+    "LDC 기구 설계",
+    "LDC mechanical layout",
+    "ipcl-4.jpg"
+   ],
+   [
+    "IPCL",
+    "기타",
+    "추가 과제와 성과",
+    "Further projects and output",
+    "",
+    "",
+    "고밀도 차량 탑재형 충전기 소자 저감·통합 (2023~, 한국연구재단)",
+    "High-density on-board charger: device reduction and integration (2023–, NRF)",
+    ""
+   ],
+   [
+    "IPCL",
+    "기타",
+    "추가 과제와 성과",
+    "Further projects and output",
+    "",
+    "",
+    "필름 커패시터의 xEV 적용성 평가 (2023~, KEIT)",
+    "Film-capacitor applicability evaluation for xEV power converters (2023–)",
+    ""
+   ],
+   [
+    "IPCL",
+    "기타",
+    "추가 과제와 성과",
+    "Further projects and output",
+    "",
+    "",
+    "공통모드 누설전류 저감 비절연 OBC (IEEE TTE, 2025)",
+    "Non-isolated OBC with reduced common-mode leakage current (IEEE Trans. Transp. Electrif., 2025)",
+    ""
+   ],
+   [
+    "IPCL",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "DC 전원 6대(10~18 kW), AC 전원 2대(12, 22.5 kW), 전자부하 3대(5~20 kW)",
+    "Six DC supplies (10–18 kW), two AC supplies (12 and 22.5 kW), three electronic loads (5–20 kW)",
+    ""
+   ],
+   [
+    "IPCL",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "LISN과 스펙트럼 분석기를 이용한 EMI 적합성 평가",
+    "EMI compliance testing with LISN and spectrum analyzer",
+    ""
+   ],
+   [
+    "IPCL",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "전력분석기 Yokogawa WT5000, HIOKI PW3390",
+    "Power analyzers: Yokogawa WT5000, HIOKI PW3390",
+    ""
+   ],
+   [
+    "IPCL",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "CAN(Vector VN1640), Trace32 기반 제어 로직 개발 환경",
+    "Control software environment: CAN (Vector VN1640) and Trace32",
+    ""
+   ],
+   [
+    "IPCL",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "전력 반도체 온도 측정과 발열 관리 시험",
+    "Thermal management testing of power semiconductors",
+    ""
+   ],
+   [
+    "ECCC",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "차량용 모터 구동 인버터",
+    "Inverters for automotive motor drives",
+    ""
+   ],
+   [
+    "ECCC",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "로봇용 모터 구동 인버터",
+    "Inverters for robotic motor drives",
+    ""
+   ],
+   [
+    "ECCC",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "인버터 비용 저감 기법",
+    "Inverter cost reduction",
+    ""
+   ],
+   [
+    "ECCC",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "인버터 신뢰성 향상 제어 기법",
+    "Control methods for improving inverter reliability",
+    ""
+   ],
+   [
+    "ECCC",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "가상 환경 검증(Hardware-in-the-Loop 등)",
+    "Virtual testing, including hardware-in-the-loop (HIL)",
+    ""
+   ],
+   [
+    "ECCC",
+    "대표 연구",
+    "자동차 액추에이터",
+    "Automotive actuators",
+    "",
+    "",
+    "차량용 전동 오일펌프 구동 제어",
+    "Electric oil pump control for vehicles",
+    ""
+   ],
+   [
+    "ECCC",
+    "대표 연구",
+    "자동차 액추에이터",
+    "Automotive actuators",
+    "",
+    "",
+    "개방권선 전동기용 듀얼 인버터",
+    "Dual inverter for open-end winding motors",
+    ""
+   ],
+   [
+    "ECCC",
+    "대표 연구",
+    "자동차 액추에이터",
+    "Automotive actuators",
+    "",
+    "",
+    "구동모터 리졸버·RDC 고장진단",
+    "Traction motor resolver and RDC fault diagnosis",
+    ""
+   ],
+   [
+    "ECCC",
+    "대표 연구",
+    "로봇 액추에이터",
+    "Robotic actuators",
+    "",
+    "",
+    "보행로봇 관절용 고출력 드라이버",
+    "High-power drives for walking robot joints",
+    ""
+   ],
+   [
+    "ECCC",
+    "대표 연구",
+    "로봇 액추에이터",
+    "Robotic actuators",
+    "",
+    "",
+    "관절 토크 추정용 가상 토크 센서",
+    "Virtual torque sensor for robot joints",
+    ""
+   ],
+   [
+    "ECCC",
+    "대표 연구",
+    "로봇 액추에이터",
+    "Robotic actuators",
+    "",
+    "",
+    "5축 로봇 핸드용 모터 드라이버",
+    "Five-axis motor drive for a robotic hand",
+    ""
+   ],
+   [
+    "ECCC",
+    "대표 연구",
+    "인버터 저가화",
+    "Inverter cost reduction",
+    "",
+    "",
+    "DC 링크 단일 션트로 상전류 복원",
+    "Phase current reconstruction from one DC-link shunt",
+    ""
+   ],
+   [
+    "ECCC",
+    "대표 연구",
+    "인버터 저가화",
+    "Inverter cost reduction",
+    "",
+    "",
+    "전류 복원 오차를 보상하는 PWM",
+    "PWM correction of current reconstruction errors",
+    ""
+   ],
+   [
+    "ECCC",
+    "대표 연구",
+    "인버터 저가화",
+    "Inverter cost reduction",
+    "",
+    "",
+    "리니어 모터 4대 구동용 단일 드라이브",
+    "One drive for four linear motors",
+    ""
+   ],
+   [
+    "ECCC",
+    "대표 연구",
+    "기타 연구",
+    "Other research",
+    "",
+    "",
+    "철도 출입문용 DC 모터 속도제어",
+    "DC motor speed control for train doors",
+    ""
+   ],
+   [
+    "ECCC",
+    "대표 연구",
+    "기타 연구",
+    "Other research",
+    "",
+    "",
+    "PFAS-free 냉매용 고압 구동모듈",
+    "High-pressure drive for PFAS-free refrigerants",
+    ""
+   ],
+   [
+    "ECCC",
+    "대표 연구",
+    "기타 연구",
+    "Other research",
+    "",
+    "",
+    "PMSM 권선의 초기 턴간단락 진단",
+    "Detection of early PMSM inter-turn faults",
+    ""
+   ],
+   [
+    "ECCC",
+    "사진",
+    "",
+    "",
+    "",
+    "",
+    "개방권선 전동기와 듀얼 인버터 시험 장치",
+    "Open-end winding motor and dual-inverter test bench",
+    "eccc-1.jpg"
+   ],
+   [
+    "ECCC",
+    "사진",
+    "",
+    "",
+    "",
+    "",
+    "다축 드라이버 시제품",
+    "Multi-axis drive prototypes",
+    "eccc-2.jpg"
+   ],
+   [
+    "ECCC",
+    "사진",
+    "",
+    "",
+    "",
+    "",
+    "단일 전류센서 인버터 시험 장치",
+    "Single-current-sensor inverter test bench",
+    "eccc-3.jpg"
+   ],
+   [
+    "ECCC",
+    "주요 논문",
+    "IEEE TIE, 2026",
+    "IEEE TIE, 2026",
+    "",
+    "",
+    "Zero-Sequence Current Suppression for Open-End Winding Machine with Floating Bridge Circuit",
+    "Zero-Sequence Current Suppression for Open-End Winding Machine with Floating Bridge Circuit",
+    ""
+   ],
+   [
+    "ECCC",
+    "주요 논문",
+    "IEEE JESTPE, 2026",
+    "IEEE JESTPE, 2026",
+    "",
+    "",
+    "A Parameter-Free Current Error Mitigation Strategy for Enhancing MTPA Control of Ultra-Low Inductance PMSM in DC-Link Current Sensor Inverters",
+    "A Parameter-Free Current Error Mitigation Strategy for Enhancing MTPA Control of Ultra-Low Inductance PMSM in DC-Link Current Sensor Inverters",
+    ""
+   ],
+   [
+    "ECCC",
+    "주요 논문",
+    "Journal of Power Electronics, 2026",
+    "Journal of Power Electronics, 2026",
+    "",
+    "",
+    "Fault Diagnosis of Static Eccentricity in Motors Using FFT Analysis of Resolver Signals",
+    "Fault Diagnosis of Static Eccentricity in Motors Using FFT Analysis of Resolver Signals",
+    ""
+   ],
+   [
+    "ECCC",
+    "주요 논문",
+    "IEEE Access, 2025",
+    "IEEE Access, 2025",
+    "",
+    "",
+    "Sensorless Speed Control of Brushed DC Motor Using High-Frequency Signal Injection",
+    "Sensorless Speed Control of Brushed DC Motor Using High-Frequency Signal Injection",
+    ""
+   ],
+   [
+    "ECCC",
+    "주요 논문",
+    "IEEE TIE, 2024",
+    "IEEE TIE, 2024",
+    "",
+    "",
+    "Ultra-Low Inductance PMSM Drive Using a DC Current Sensor",
+    "Ultra-Low Inductance PMSM Drive Using a DC Current Sensor",
+    ""
+   ],
+   [
+    "ECCC",
+    "기타",
+    "국제학술대회 수상",
+    "Conference awards",
+    "",
+    "",
+    "ICEMS 2026 우수논문상 (이성재)",
+    "ICEMS 2026 Outstanding Paper Award (Sungjae Lee)",
+    ""
+   ],
+   [
+    "ECCC",
+    "기타",
+    "국제학술대회 수상",
+    "Conference awards",
+    "",
+    "",
+    "ICEMS 2025 우수논문상 (김남수)",
+    "ICEMS 2025 Outstanding Paper Award (Namsu Kim)",
+    ""
+   ],
+   [
+    "ECCC",
+    "기타",
+    "국제학술대회 수상",
+    "Conference awards",
+    "",
+    "",
+    "IEEE SLED 2023 우수논문상 (최현규)",
+    "IEEE SLED 2023 Outstanding Paper Award (Hyeon-Gyu Choi)",
+    ""
+   ],
+   [
+    "ECCC",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "실시간 HIL: PLECS RT Box 2, Typhoon HIL 402, imperix B-Box / B-Board",
+    "Real-time HIL: PLECS RT Box 2, Typhoon HIL 402, imperix B-Box / B-Board",
+    ""
+   ],
+   [
+    "ECCC",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "양방향 DC 전원 5대(18 kW 4대, 12 kW 1대), 단방향 DC 전원 2대",
+    "Five bidirectional DC supplies (four 18 kW, one 12 kW) and two unidirectional supplies",
+    ""
+   ],
+   [
+    "ECCC",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "5.6 kW 개방권선 IPMSM + 5.5 kW 서보 부하기, 4.4 kW SPMSM + 8:1 감속기",
+    "5.6 kW open-end winding IPMSM with 5.5 kW servo load; 4.4 kW SPMSM with 8:1 gearbox",
+    ""
+   ],
+   [
+    "ECCC",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "전력분석기 Yokogawa WT3000, HIOKI PW3390",
+    "Power analyzers: Yokogawa WT3000, HIOKI PW3390",
+    ""
+   ],
+   [
+    "ECCC",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "온도 조건별 전동 오일펌프 응답·소비전력 시험",
+    "Electric oil pump response and power tests across temperature",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "EMP(전자기펄스) 및 낙뢰 방호장치",
+    "Protection devices for electromagnetic pulses (EMP) and lightning",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "반도체 소자 공정 및 시뮬레이션",
+    "Semiconductor device fabrication and simulation",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "플라즈마 방전 통합 시스템",
+    "Integrated plasma discharge systems",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "고전력 시스템",
+    "High-power systems",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "고전압공학: 부분방전, 낙뢰, 플라즈마",
+    "High-voltage engineering: partial discharge, lightning and plasma",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "대표 연구",
+    "EMP·낙뢰",
+    "EMP and lightning",
+    "",
+    "",
+    "EMP 기반 안티드론 시스템: 발생원, 영향 평가, 방호장치",
+    "EMP-based counter-drone systems: sources, impact assessment and protective devices",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "대표 연구",
+    "EMP·낙뢰",
+    "EMP and lightning",
+    "",
+    "",
+    "자율주행차량 EMP 내성평가와 전원·RF EMP 필터",
+    "EMP immunity testing for autonomous vehicles; power and RF EMP filters",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "대표 연구",
+    "플라즈마 방전 시스템",
+    "Plasma discharge systems",
+    "",
+    "",
+    "AI 기법을 활용한 플라즈마 상태진단, 도파관 기반 임피던스 해석",
+    "AI-based plasma diagnostics; waveguide impedance analysis",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "대표 연구",
+    "플라즈마 방전 시스템",
+    "Plasma discharge systems",
+    "",
+    "",
+    "촉매 없는 저온 플라즈마 암모니아 크래킹(수율 99.9% 이상)",
+    "Catalyst-free low-temperature plasma cracking of ammonia (yield of at least 99.9%)",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "대표 연구",
+    "반도체 소자 공정 및 시뮬레이션",
+    "Semiconductor processing and simulation",
+    "",
+    "",
+    "PEALD 기반 화합물 반도체 메모리 소자 제작",
+    "Compound-semiconductor memory devices grown by PEALD",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "대표 연구",
+    "반도체 소자 공정 및 시뮬레이션",
+    "Semiconductor processing and simulation",
+    "",
+    "",
+    "PECVD 다이아몬드 기판과 NV 센터 양자센서",
+    "PECVD diamond substrates and nitrogen-vacancy quantum sensors",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "대표 연구",
+    "고전력 시스템",
+    "High-power systems",
+    "",
+    "",
+    "초임계 HVDC 차단기의 열·전계 해석, DC PRPD 측정",
+    "Thermal and electric-field analysis of supercritical HVDC breakers; DC PRPD measurement",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "대표 연구",
+    "고전력 시스템",
+    "High-power systems",
+    "",
+    "",
+    "회전기기 부분방전 해석과 억제용 재료 개발",
+    "Partial discharge in rotating machines and suppression materials",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "사진",
+    "",
+    "",
+    "",
+    "",
+    "고출력 EMP·낙뢰 방호 개념",
+    "High-power EMP and lightning protection concept",
+    "hpp-1.jpg"
+   ],
+   [
+    "HPP Lab",
+    "사진",
+    "",
+    "",
+    "",
+    "",
+    "도파관 기반 플라즈마 소자",
+    "Waveguide plasma device",
+    "hpp-2.jpg"
+   ],
+   [
+    "HPP Lab",
+    "사진",
+    "",
+    "",
+    "",
+    "",
+    "전자기·열 해석",
+    "Electromagnetic and thermal analysis",
+    "hpp-4.jpg"
+   ],
+   [
+    "HPP Lab",
+    "기타",
+    "대외활동",
+    "Professional service",
+    "",
+    "",
+    "IEC TC 88, IEC TC 77 위원 (2026~)",
+    "Member, IEC TC 88 and IEC TC 77 (2026–)",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "기타",
+    "대외활동",
+    "Professional service",
+    "",
+    "",
+    "대한전기학회 전기물성·응용부문회 국제이사 (2026~)",
+    "Director of International Affairs, KIEE Electrical Materials and Applications Society (2026–)",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "기타",
+    "대외활동",
+    "Professional service",
+    "",
+    "",
+    "풍력에너지학회 편집위원 (2025~)",
+    "Editorial Board Member, Wind Energy Journal (2025–)",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "기타",
+    "대외활동",
+    "Professional service",
+    "",
+    "",
+    "전자파 보안연구회 위원 (2023~)",
+    "Member, Electromagnetic Security Study Group (2023–)",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "EMP 발생기와 평가 시스템, 각종 써지 발생기, PD cell·TEM cell",
+    "EMP generators and test systems, surge generators, PD and TEM cells",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "kHz~GHz 대역 전도성·방사성 EMP 측정",
+    "Conducted and radiated EMP measurement from kHz to GHz",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "AC 60 Hz / 20 kHz 및 DC 중첩 임펄스 부분방전(PRPD) 측정",
+    "PRPD measurement at AC 60 Hz and 20 kHz, and with impulses superimposed on DC",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "WR340 도파관과 고출력 마그네트론 기반 플라즈마 방전 시스템, 가스 공급 설비",
+    "Plasma system with WR340 waveguide and high-power magnetron; gas supply cabinet",
+    ""
+   ],
+   [
+    "HPP Lab",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "PEALD 박막 증착, 반도체 파라미터 분석기·LCR·C-V 측정",
+    "PEALD thin-film deposition; semiconductor parameter analyzer, LCR and C–V meters",
+    ""
+   ],
+   [
+    "ECSL",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "전동기 최적설계 및 제어",
+    "Optimal design and control of electric machines",
+    ""
+   ],
+   [
+    "ECSL",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "다물리 연성 정밀 해석과 신뢰성 향상 설계",
+    "Multiphysics-coupled analysis and reliability-enhanced design",
+    ""
+   ],
+   [
+    "ECSL",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "FEA 기반 신뢰성 해석: 퍼미언스·감자율, 열해석, 와이어 벤딩 성형",
+    "FEA-based reliability analysis: permeance and demagnetization, thermal, wire-bending forming",
+    ""
+   ],
+   [
+    "ECSL",
+    "연구 방향",
+    "",
+    "",
+    "",
+    "",
+    "유냉식 구동전동기 성능시험",
+    "Oil-cooled traction motor performance testing",
+    ""
+   ],
+   [
+    "ECSL",
+    "대표 연구",
+    "직분사 유냉 구조 PM 저감형 구동전동기",
+    "PM-reduced traction motor with direct oil-spray cooling",
+    "160 kW급",
+    "160 kW class",
+    "고방열 패키징 SiC 전력모듈",
+    "SiC power module with high-heat-dissipation packaging",
+    ""
+   ],
+   [
+    "ECSL",
+    "대표 연구",
+    "직분사 유냉 구조 PM 저감형 구동전동기",
+    "PM-reduced traction motor with direct oil-spray cooling",
+    "160 kW급",
+    "160 kW class",
+    "회전자 강성 확보와 누설자속 최소화",
+    "Rotor stiffness and leakage-flux minimization",
+    ""
+   ],
+   [
+    "ECSL",
+    "대표 연구",
+    "할바흐 배열 축자속 영구자석 전동기",
+    "Axial-flux PM motor with Halbach array",
+    "120 kW AFPM",
+    "120 kW AFPM",
+    "8분할 권선으로 와전류 손실 7,500 W에서 700 W로 저감",
+    "8-segment winding cuts eddy-current loss from 7,500 W to 700 W",
+    ""
+   ],
+   [
+    "ECSL",
+    "대표 연구",
+    "할바흐 배열 축자속 영구자석 전동기",
+    "Axial-flux PM motor with Halbach array",
+    "120 kW AFPM",
+    "120 kW AFPM",
+    "스큐와 할바흐 배열로 THD 저감",
+    "Skew and Halbach arrangement for THD reduction",
+    ""
+   ],
+   [
+    "ECSL",
+    "대표 연구",
+    "휴머노이드 비전용 틸팅 구동전동기",
+    "Tilting drive motor for humanoid vision",
+    "로봇 눈용 구형 다자유도 전동기",
+    "Spherical multi-DOF motor for robot eyes",
+    "16.4 W, 효율 81.9 %, 0.523 Nm, 300 rpm",
+    "16.4 W, 81.9 % efficiency, 0.523 Nm, 300 rpm",
+    ""
+   ],
+   [
+    "ECSL",
+    "대표 연구",
+    "수냉식 EV 구동전동기 성능 맵핑",
+    "Water-cooled EV traction motor performance mapping",
+    "177 kW",
+    "177 kW",
+    "최대 389 Nm, 15,000 rpm, 단품 효율 96.57 %",
+    "Peak 389 Nm, 15,000 rpm, 96.57 % unit efficiency",
+    ""
+   ],
+   [
+    "ECSL",
+    "대표 연구",
+    "수냉식 EV 구동전동기 성능 맵핑",
+    "Water-cooled EV traction motor performance mapping",
+    "177 kW",
+    "177 kW",
+    "수냉·유냉 효율 부하시험 비교",
+    "Load tests comparing water- and oil-cooled efficiency",
+    ""
+   ],
+   [
+    "ECSL",
+    "사진",
+    "",
+    "",
+    "",
+    "",
+    "오일 체적분율 CFD 해석",
+    "Oil volume-fraction CFD",
+    "ecsl-1.jpg"
+   ],
+   [
+    "ECSL",
+    "사진",
+    "",
+    "",
+    "",
+    "",
+    "코일을 장착한 고정자",
+    "Stator with coils",
+    "ecsl-2.jpg"
+   ],
+   [
+    "ECSL",
+    "사진",
+    "",
+    "",
+    "",
+    "",
+    "로봇 눈 전동기 개념",
+    "Robot-eye motor concept",
+    "ecsl-3.jpg"
+   ],
+   [
+    "ECSL",
+    "연구 성과",
+    "50+",
+    "50+",
+    "2014~2026년 실적",
+    "Track record, 2014–2026",
+    "정부·기업 R&D 과제",
+    "Government and industry R&D projects",
+    ""
+   ],
+   [
+    "ECSL",
+    "연구 성과",
+    "40+",
+    "40+",
+    "2014~2026년 실적",
+    "Track record, 2014–2026",
+    "SCIE 논문",
+    "SCIE journal papers",
+    ""
+   ],
+   [
+    "ECSL",
+    "연구 성과",
+    "14",
+    "14",
+    "2014~2026년 실적",
+    "Track record, 2014–2026",
+    "특허",
+    "Patents",
+    ""
+   ],
+   [
+    "ECSL",
+    "연구 성과",
+    "7",
+    "7",
+    "2014~2026년 실적",
+    "Track record, 2014–2026",
+    "기술이전",
+    "Technology transfers",
+    ""
+   ],
+   [
+    "ECSL",
+    "연구 성과",
+    "2",
+    "2",
+    "2014~2026년 실적",
+    "Track record, 2014–2026",
+    "저서",
+    "Books",
+    ""
+   ],
+   [
+    "ECSL",
+    "연구 성과",
+    "7",
+    "7",
+    "2014~2026년 실적",
+    "Track record, 2014–2026",
+    "수상",
+    "Awards",
+    ""
+   ],
+   [
+    "ECSL",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "ANSYS 다물리 캠퍼스 솔루션: RMxprt, Maxwell 2D/3D, Simplorer 설계 흐름",
+    "ANSYS multiphysics campus solution: RMxprt, Maxwell 2D/3D and Simplorer workflow",
+    ""
+   ],
+   [
+    "ECSL",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "설계 워크스테이션 20대, 해석 서버 7대",
+    "20 design workstations and 7 analysis servers",
+    ""
+   ],
+   [
+    "ECSL",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "전자기·열·CFD·구조(성형) 연성 해석",
+    "Coupled electromagnetic, thermal, CFD and structural (forming) analysis",
+    ""
+   ],
+   [
+    "ECSL",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "유냉식 전동기 시험환경: 구동전동기, 다이나모, 오일 칠러",
+    "Oil-cooled motor bench: traction motor, dynamometer and oil chiller",
+    ""
+   ],
+   [
+    "ECSL",
+    "연구 인프라",
+    "",
+    "",
+    "",
+    "",
+    "BEMF·기계손실·부하시험 (20~30 °C, 110~120 °C)",
+    "BEMF, mechanical-loss and load tests at 20–30 °C and 110–120 °C",
+    ""
+   ]
+  ]
+ },
+ "행사_기본정보": {
+  "head": [
+   "항목",
+   "내용",
+   "내용(영문)"
+  ],
+  "rows": [
+   [
+    "세미나 안내",
+    "연구소 세미나와 기술 강연 일정은 이곳에 공지됩니다.",
+    "Institute seminars and technical talks are announced here."
+   ],
+   [
+    "교육 프로그램 안내",
+    "이론교육을 바탕으로 참여기업 현장캠퍼스에서 실무와 연계하는 교육 모델을 운영합니다.",
+    "Our education model links a theory-based curriculum with practice at partner-company field campuses."
+   ],
+   [
+    "소개 문구",
+    "세미나와 교육 프로그램 안내입니다.",
+    "Seminars and education programs."
+   ]
+  ]
+ },
+ "연구소소개_미션": {
+  "head": [
+   "제목",
+   "제목(영문)",
+   "설명",
+   "설명(영문)"
+  ],
+  "rows": [
+   [
+    "기술",
+    "Technology",
+    "전기차·자율주행차·PAV·UAM을 대상으로 전동 구동 및 자율주행 기술을 개발하고 이전합니다.",
+    "Develop and transfer electric-drive and autonomous-driving technologies for EVs, autonomous vehicles, PAV and UAM."
+   ],
+   [
+    "인재",
+    "Talent",
+    "학부 3~4학년부터 석·박사까지 R&D 전문인력을 양성하고, 참여기업 현장캠퍼스 교육을 병행합니다.",
+    "Train R&D professionals from undergraduate years 3–4 through M.S. and Ph.D. level, with field-campus education at partner companies."
+   ],
+   [
+    "네트워크",
+    "Network",
+    "국내 미래자동차 네트워크를 강화하고, 연구와 정책 프로그램 운영으로 글로벌 선도를 지향합니다.",
+    "Strengthen the domestic future-mobility network and operate research and policy programs toward global leadership."
+   ],
+   [
+    "거점",
+    "Regional hub",
+    "인천 지역 혁신 거점이자 산·학·연 협력 허브 역할을 수행합니다.",
+    "Serve as a regional innovation base and an industry–academia–research collaboration hub in Incheon."
+   ]
+  ]
+ },
+ "연구소소개_기본정보": {
+  "head": [
+   "항목",
+   "내용",
+   "내용(영문)"
+  ],
+  "rows": [
+   [
+    "미션",
+    "정부·민간 협력을 기반으로 전동 구동과 미래 모빌리티 기술을 연구하고, 그 기술을 이끌 인재를 길러 냅니다.",
+    "We research electric drive and future mobility technology on a foundation of government and industry partnership, and train the people who will lead it."
+   ],
+   [
+    "사진 설명",
+    "2024년 12월 10일 연구소 및 산하 센터 합동 개소식",
+    "Joint opening ceremony of the Institute and its centers, December 10, 2024"
+   ],
+   [
+    "인사말",
+    "퓨처모빌리티연구소는 인천을 대표하는 연구기관이자 산학연 협력의 허브로 성장하는 것을 목표로 합니다. 인천대학교도 미래차 지역 혁신 거점 육성을 위해 학교 차원의 지원을 약속했습니다.",
+    "The Institute aims to grow into a representative research institution of Incheon and a hub of industry–academia–research collaboration. The University has pledged its support for building a regional innovation base in future mobility."
+   ],
+   [
+    "연구소장",
+    "허진 교수",
+    "Prof. Jin Hur"
+   ],
+   [
+    "연구소장 직함",
+    "연구소장, 인천대학교 대학원장, IEEE Fellow",
+    "Institute Director; Dean of the Graduate School; IEEE Fellow"
+   ],
+   [
+    "소개 문구",
+    "정부·민간 협력 기반의 전동 구동·미래 모빌리티 대학 연구거점",
+    "A university research hub for electric drive systems and future mobility"
+   ],
+   [
+    "연구원 안내",
+    "연구실별 구성원 현황입니다. 개별 소개는 각 연구실 웹사이트에서 볼 수 있습니다.",
+    "Members by laboratory. Individual profiles are on each laboratory's website."
+   ],
+   [
+    "센터 소개 문구",
+    "정부지원 인력양성 센터와 민간지원 연구개발 센터를 운영합니다.",
+    "Government-funded talent centers and industry-funded R&D centers."
+   ]
+  ]
+ },
+ "연구소소개_연락처": {
+  "head": [
+   "항목",
+   "내용",
+   "내용(영문)"
+  ],
+  "rows": [
+   [
+    "바닥글 주소",
+    "(22012) 인천광역시 연수구 아카데미로 119 인천대학교 전기공학과",
+    "Dept. of Electrical Engineering, Incheon National University, 119 Academy-ro, Yeonsu-gu, Incheon 22012, Korea"
+   ],
+   [
+    "연구소장",
+    "허진 교수",
+    "Prof. Jin Hur"
+   ],
+   [
+    "이메일",
+    "jinhur@inu.ac.kr",
+    ""
+   ],
+   [
+    "전화",
+    "032-835-8432",
+    "+82-32-835-8432"
+   ],
+   [
+    "주소",
+    "(22012) 인천광역시 연수구 아카데미로 119<br>인천대학교 전기공학과",
+    "Dept. of Electrical Engineering<br>Incheon National University<br>119 Academy-ro, Yeonsu-gu, Incheon 22012, Republic of Korea"
+   ],
+   [
+    "학과 사무실",
+    "8호관 216호<br>032-835-8430 / 8922 / 8958",
+    "Bldg. 8, Rm 216<br>+82-32-835-8430 / 8922 / 8958"
+   ],
+   [
+    "오시는 길",
+    "연구실은 인천대학교 송도캠퍼스 8호관(EM Lab, IPCL, ECCC)과 9호관(HPP Lab, ECSL)에 있습니다. 방문 전에 해당 연구실로 미리 연락해 주세요.",
+    "The laboratories are in Building 8 (EM Lab, IPCL, ECCC) and Building 9 (HPP Lab, ECSL) on the INU Songdo campus. Please contact the laboratory before your visit."
+   ]
+  ]
+ }
+}

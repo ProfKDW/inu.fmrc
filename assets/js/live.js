@@ -1,5 +1,7 @@
 /* Live content from the shared Google Sheet.
-   Reads the tabs 소식, 세미나, 구성원, 교수정보, 메인사진, 메인숫자, 연혁, 산하센터, 협력기관, 교육프로그램 and updates the matching parts of the page.
+   The sheet's tabs are named after the site menus (홈_, 참여안내_, 연구_, 행사_, 소식_, 연구소소개_); the names are in
+   site-config.js (tabs). "<메뉴>_기본정보" and 연구소소개_연락처 are key-value tabs (항목 / 내용 / 내용(영문)) for the fixed texts;
+   the other tabs are lists. Every Korean column may have an English "(영문)" column next to it.
    If the sheet is not connected or cannot be read, the content already in the page stays as it is. */
 (function () {
   'use strict';
@@ -21,6 +23,19 @@
     ko = esc(ko); en = esc(en || '') || ko;
     return '<span class="ko">' + ko + '</span><span class="en">' + en + '</span>';
   }
+  function ml(s) { return esc(s).replace(/\r?\n/g, '<br>').replace(/&lt;br\s*\/?&gt;/gi, '<br>'); }   /* line breaks: Alt+Enter or <br> */
+  function biL(ko, en) { var k = ml(ko), e = ml(en || '') || k; return '<span class="ko">' + k + '</span><span class="en">' + e + '</span>'; }
+  function labs(v) {   /* "EM Lab, ECSL" -> lab links */
+    return String(v || '').split(/[,·\/]/).map(function (x) { var k = labKey(x); return k && k !== 'inst' ? '<a href="lab-' + k + '.html">' + esc((LABS[k] || {}).abbr || x.trim()) + '</a>' : ''; })
+      .filter(Boolean).join(', ');
+  }
+  function groupBy(rows, col) {   /* rows grouped by a column, in sheet order */
+    var out = [], idx = {};
+    rows.forEach(function (r) { var k = r[col] || ''; if (!(k in idx)) { idx[k] = out.length; out.push({ key: k, rows: [] }); } out[idx[k]].rows.push(r); });
+    return out;
+  }
+  function first(rows, col) { for (var i = 0; i < rows.length; i++) if (rows[i][col]) return rows[i][col]; return ''; }
+  function dash(rows, ko, en) { return '<ul class="dash">' + rows.filter(function (r) { return r[ko]; }).map(function (r) { return '<li>' + biL(r[ko], r[en]) + '</li>'; }).join('') + '</ul>'; }
   function safeUrl(u) {
     u = String(u || '').trim();
     return /^https?:\/\//i.test(u) ? u : '';
@@ -38,6 +53,7 @@
   function labKey(v) {
     var s = String(v || '').trim().toLowerCase().replace(/\s+/g, ' ');
     var map = { 'em lab': 'em', 'em': 'em', 'ipcl': 'ipcl', 'eccc': 'eccc', 'hpp lab': 'hpp', 'hpp': 'hpp', 'ecsl': 'ecsl', '연구소': 'inst', 'institute': 'inst' };
+    Object.keys(LABS).forEach(function (k) { var a = String(LABS[k].abbr || '').toLowerCase(); if (a && !map[a]) map[a] = k; });
     return map[s] || '';
   }
   function parseDate(s) {
@@ -273,11 +289,138 @@
     });
   }
 
+
+  /* ---------- key-value tabs: fixed texts (항목 / 내용 / 내용(영문)) ---------- */
+  function applyKV(tab, rows) {
+    var kv = {};
+    rows.forEach(function (r) { if (r['항목'] && r['내용']) kv[r['항목']] = r; });
+    each('[data-kv^="' + tab + ':"]', function (el) {
+      var r = kv[el.getAttribute('data-kv').slice(tab.length + 1)]; if (!r) return;
+      if (/^[^@\s]+@[^@\s]+$/.test(r['내용'])) { el.textContent = r['내용']; if (el.tagName === 'A') el.href = 'mailto:' + r['내용']; return; }
+      el.innerHTML = biL(r['내용'], r['내용(영문)']);
+    });
+    each('[data-kv-mail^="' + tab + ':"]', function (el) {
+      var r = kv[el.getAttribute('data-kv-mail').slice(tab.length + 1)];
+      if (r && /^[^@\s]+@[^@\s]+$/.test(r['내용'])) el.href = 'mailto:' + r['내용'];
+    });
+  }
+
+  /* ---------- lists ---------- */
+  function renderModels(rows) {
+    var g = groupBy(rows.filter(function (r) { return r['구분']; }), '구분'); if (!g.length) return;
+    each('[data-live="models"]', function (el) {
+      el.innerHTML = g.map(function (x) { return '<div><h3>' + biL(x.key, first(x.rows, '구분(영문)')) + '</h3>' + dash(x.rows, '내용', '내용(영문)') + '</div>'; }).join('');
+    });
+  }
+  function renderBoxes(sel) {
+    return function (rows) {
+      var list = rows.filter(function (r) { return r['제목']; }); if (!list.length) return;
+      each(sel, function (el) {
+        var mission = el.getAttribute('data-live') === 'mission';
+        el.innerHTML = list.map(function (r) {
+          return mission ? '<li><b>' + biL(r['제목'], r['제목(영문)']) + '</b><p>' + biL(r['설명'], r['설명(영문)']) + '</p></li>'
+            : '<div><h3>' + biL(r['제목'], r['제목(영문)']) + '</h3><p>' + biL(r['설명'], r['설명(영문)']) + '</p></div>';
+        }).join('');
+      });
+    };
+  }
+  function renderChain(rows) {
+    var g = groupBy(rows.filter(function (r) { return r['분야']; }), '분야'); if (!g.length) return;
+    each('[data-live="chain"]', function (el) {
+      el.innerHTML = g.map(function (x) {
+        var src = imgUrl(first(x.rows, '사진 링크')), who = labs(first(x.rows, '연구실'));
+        return '<div class="stage">' + (src ? '<img src="' + esc(src) + '" alt="" loading="lazy">' : '<span></span>') + '<div><h3>' + biL(x.key, first(x.rows, '분야(영문)')) + '</h3>' +
+          dash(x.rows, '내용', '내용(영문)') + (who ? '<p class="who">' + bi('담당 연구실', 'Laboratories') + ': ' + who + '</p>' : '') + '</div></div>';
+      }).join('');
+    });
+  }
+  function renderDomains(rows) {
+    var list = rows.filter(function (r) { return r['내용']; }); if (!list.length) return;
+    each('[data-live="domains"]', function (el) { el.innerHTML = list.map(function (r) { return '<li>' + biL(r['내용'], r['내용(영문)']) + '</li>'; }).join(''); });
+  }
+  function renderFacilities(rows) {
+    var list = rows.filter(function (r) { return r['제목']; }); if (!list.length) return;
+    each('[data-live="facilities"]', function (el) {
+      el.innerHTML = list.map(function (r) {
+        var src = imgUrl(r['사진 링크']);
+        return '<div>' + (src ? '<img src="' + esc(src) + '" alt="" loading="lazy">' : '') + '<h3>' + biL(r['제목'], r['제목(영문)']) + '</h3><p>' + biL(r['설명'], r['설명(영문)']) + '</p>' + labs(r['연구실']) + '</div>';
+      }).join('');
+    });
+  }
+  function renderCaps(rows) {
+    var list = rows.filter(function (r) { return r['협력 수요']; }); if (!list.length) return;
+    each('[data-live="caps"]', function (el) {
+      el.innerHTML = list.map(function (r) {
+        return '<tr><td><strong>' + biL(r['협력 수요'], r['협력 수요(영문)']) + '</strong></td><td style="white-space:nowrap">' + (labs(r['연구실']) || bi('연구소', 'Institute')) + '</td><td>' + biL(r['제공 역량'], r['제공 역량(영문)']) + '</td></tr>';
+      }).join('');
+    });
+  }
+  function renderLabs(rows) {
+    rows.forEach(function (r) {
+      var k = labKey(r['연구실']); if (!k || k === 'inst') return;
+      var sel = function (f) { return '[data-live-lab="' + k + '"][data-live-field="' + f + '"]'; };
+      if (r['연구실명']) each(sel('labname'), function (el) { el.innerHTML = biL(r['연구실명'], r['연구실명(영문)']); });
+      if (r['분야']) each(sel('short'), function (el) { el.innerHTML = biL(r['분야'], r['분야(영문)']); });
+      if (r['소개']) each(sel('sum'), function (el) { el.innerHTML = biL(r['소개'], r['소개(영문)']); });
+      var src = imgUrl(r['대표 사진']);
+      if (src) each(sel('hero'), function (el) { var old = el.getAttribute('src'); el.onerror = function () { el.onerror = null; el.src = old; }; el.src = src; });
+    });
+  }
+  /* 연구_연구실상세: one row per item; 구분 = 연구 방향 / 대표 연구 / 사진 / 주요 논문 / 연구 성과 / 기타 / 연구 인프라 */
+  var BLOCK = {
+    '연구 방향': function (rs) { return '<h4>' + bi('연구 방향', 'Research focus') + '</h4>' + dash(rs, '내용', '내용(영문)'); },
+    '대표 연구': function (rs) {
+      return '<h4>' + bi('대표 연구', 'Representative research') + '</h4><div class="work">' + groupBy(rs, '묶음').map(function (x) {
+        var sub = first(x.rows, '부제');
+        return '<div><h5>' + biL(x.key, first(x.rows, '묶음(영문)')) + '</h5><p class="m">' + (sub ? biL(sub, first(x.rows, '부제(영문)')) : '') + '</p>' + dash(x.rows, '내용', '내용(영문)') + '</div>';
+      }).join('') + '</div>';
+    },
+    '사진': function (rs) {
+      return '<div class="gal">' + rs.filter(function (r) { return imgUrl(r['사진 링크']); }).map(function (r) {
+        return '<figure><img src="' + esc(imgUrl(r['사진 링크'])) + '" alt="" loading="lazy"><figcaption>' + biL(r['내용'], r['내용(영문)']) + '</figcaption></figure>';
+      }).join('') + '</div>';
+    },
+    '주요 논문': function (rs) {
+      return '<h4>' + bi('주요 논문', 'Selected publications') + '</h4><ul class="pubs">' + rs.map(function (r) {
+        return '<li lang="en">' + ml(r['내용(영문)'] || r['내용']) + '<span>' + esc(r['묶음(영문)'] || r['묶음']) + '</span></li>';
+      }).join('') + '</ul>';
+    },
+    '연구 성과': function (rs) {
+      var note = first(rs, '부제');
+      return '<h4>' + bi('연구 성과', 'Research output') + (note ? ' (' + biL(note, first(rs, '부제(영문)')) + ')' : '') + '</h4><div class="stats">' + rs.map(function (r) {
+        return '<div><b>' + esc(r['묶음']) + '</b><span>' + biL(r['내용'], r['내용(영문)']) + '</span></div>';
+      }).join('') + '</div>';
+    },
+    '기타': function (rs) { return groupBy(rs, '묶음').map(function (x) { return '<h4>' + biL(x.key, first(x.rows, '묶음(영문)')) + '</h4>' + dash(x.rows, '내용', '내용(영문)'); }).join(''); },
+    '연구 인프라': function (rs) { return '<h4>' + bi('연구 인프라', 'Facilities') + '</h4>' + dash(rs, '내용', '내용(영문)'); }
+  };
+  function renderLabDetail(rows) {
+    each('[data-labblock]', function (el) {
+      var k = el.getAttribute('data-lab'), sec = el.getAttribute('data-labblock');
+      var rs = rows.filter(function (r) { return labKey(r['연구실']) === k && (r['구분'] || '').trim() === sec && (r['내용'] || r['사진 링크']); });
+      if (!rs.length || !BLOCK[sec]) return;   /* nothing in the sheet for this block: page content stays */
+      el.innerHTML = BLOCK[sec](rs); el.hidden = false;
+    });
+  }
+
   var T = C.tabs || {};
   function run(tab, required, fn, needed) {
-    if (needed && !document.querySelector(needed)) return;
+    if (!tab || (needed && !document.querySelector(needed))) return;
     load(tab, required).then(fn).catch(function (e) { if (window.console) console.info('[FMRI] ' + tab + ': page content kept (' + e.message + ')'); });
   }
+  ['home', 'join', 'research', 'events', 'about', 'contact'].forEach(function (k) {
+    var tab = T[k]; if (!tab || !document.querySelector('[data-kv^="' + tab + ':"],[data-kv-mail^="' + tab + ':"]')) return;
+    run(tab, ['항목', '내용'], function (rows) { applyKV(tab, rows); });
+  });
+  run(T.models, ['구분', '내용'], renderModels, '[data-live="models"]');
+  run(T.strengths, ['제목', '설명'], renderBoxes('[data-live="strengths"]'), '[data-live="strengths"]');
+  run(T.mission, ['제목', '설명'], renderBoxes('[data-live="mission"]'), '[data-live="mission"]');
+  run(T.chain, ['분야', '내용'], renderChain, '[data-live="chain"]');
+  run(T.domains, ['내용'], renderDomains, '[data-live="domains"]');
+  run(T.facilities, ['제목', '설명'], renderFacilities, '[data-live="facilities"]');
+  run(T.caps, ['협력 수요', '제공 역량'], renderCaps, '[data-live="caps"]');
+  run(T.labs, ['연구실', '연구실명'], renderLabs, '[data-live-field="labname"],[data-live-field="short"],[data-live-field="sum"],[data-live-field="hero"]');
+  run(T.labdetail, ['연구실', '구분', '내용'], renderLabDetail, '[data-labblock]');
   run(T.news || '소식', ['게시', '날짜', '제목'], renderNews, '[data-live="news"]');
   run(T.seminars || '세미나', ['게시', '날짜', '제목'], renderSeminars, '[data-live^="seminars"]');
   run(T.members || '구성원', ['연구실', '박사과정', '석사과정'], renderMembers, '[data-live-field="total"],[data-live-field="comp"]');
