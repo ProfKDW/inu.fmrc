@@ -52,9 +52,9 @@ def f_comp(L): return lf(L['id'], 'comp', members_comp(L['id']))
 
 def lablinks(ids): return ', '.join(f'<a href="lab-{i}.html">{lab(i)["abbr"]}</a>' for i in ids)
 
-EMBLEM_MARK = '<img class="emblem" src="assets/img/emblem/mark-color.svg" alt="" width="64" height="64">'
-EMBLEM_SEAL = '<img class="emblem" src="assets/img/emblem/seal-color.svg" alt="퓨처모빌리티연구소 엠블럼" width="320" height="320">'
-EMBLEM_SEAL_REV = '<img class="emblem" src="assets/img/emblem/seal-color.svg" alt="" width="320" height="320">'
+EMBLEM_MARK = '<img class="emblem" src="assets/img/emblem/mark-color.svg?v=' + ver("assets/img/emblem/mark-color.svg") + '" alt="" width="64" height="64">'
+EMBLEM_SEAL = '<img class="emblem" src="assets/img/emblem/seal-color.svg?v=' + ver("assets/img/emblem/seal-color.svg") + '" alt="퓨처모빌리티연구소 엠블럼" width="320" height="320">'
+EMBLEM_SEAL_REV = '<img class="emblem" src="assets/img/emblem/seal-color.svg?v=' + ver("assets/img/emblem/seal-color.svg") + '" alt="" width="320" height="320">'
 CHEV = '<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7 8.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 
 NAV = [
@@ -145,9 +145,9 @@ def page(fn, title, body, active='', crumbs=None, intro=None):
 <meta property="og:description" content="{DESC}">
 <meta property="og:image" content="assets/img/{HERO_SLIDES[0][0]}">
 <meta name="theme-color" content="#123E8C">
-<link rel="icon" href="assets/img/favicon.ico" sizes="any">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="icon" href="assets/img/favicon.ico?v={ver("assets/img/favicon.ico")}" sizes="any">
+<link rel="icon" href="assets/img/favicon.svg?v={ver("assets/img/favicon.svg")}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v={ver("assets/img/apple-touch-icon.png")}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css?v={ver("assets/css/style.css")}">
 </head>
