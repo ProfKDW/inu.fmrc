@@ -54,10 +54,15 @@ HTML 파일을 직접 고치면 `build.py` 실행 시 덮어쓰이므로 주의�
 
 ## 이미지
 
-- 표지(`assets/img/hero.jpg`, `hero-1600.jpg`)는 이 사이트를 위해 새로 렌더링한 3D 이미지입니다.
-  가운데의 전동화 코어(전동기와 인버터)에서 전기차, 휴머노이드 로봇, AMR, 드론, 인공위성으로 에너지가 흐르는 모습으로,
-  연구소가 다루는 다양한 모빌리티의 전동화를 표현했습니다. 원본 장면은 `tools/cover/scene-mobility.html`(three.js)입니다.
-  이전 표지(분해된 전동기)의 장면은 `tools/cover/scene-motor.html`에 남겨 두었습니다.
+- 표지(`assets/img/hero.jpg`, `hero-1600.jpg`)는 `tools/cover/cover.py`가 그리는 상징 그림입니다.
+  가운데 전동화 표시(엠블럼 가운데 문양)와 전기차·휴머노이드·AMR·드론·인공위성 아이콘을 빛나는 선으로 이었습니다.
+  - **그림을 고치려면:** `cover.py` 맨 위의 LAYOUT 부분(아이콘 위치·크기·종류)을 고친 뒤
+    `python3 tools/cover/cover.py`를 실행하면 `hero.svg`, `hero.jpg`, `hero-1600.jpg`가 다시 만들어집니다
+    (JPG 생성에는 `pip install playwright pillow` 후 `playwright install chromium`이 필요합니다).
+  - **다른 그림으로 바꾸려면:** 가로 2400 × 세로 1000 픽셀(비율 12:5) 이미지를 `assets/img/hero.jpg`로,
+    1600 × 667 크기를 `hero-1600.jpg`로 덮어쓰고 `python3 tools/build.py`를 실행합니다.
+    왼쪽 약 45%는 문구 박스가 덮으므로 주요 대상은 오른쪽에 두세요.
+  - 이전 3D 표지의 원본 장면은 `tools/cover/scene-mobility.html`, `scene-motor.html`에 남아 있습니다.
 - 나머지 사진·도판은 연구소 소개자료에서 가져온 것입니다. 같은 파일명으로 덮어쓰면 교체됩니다.
   고해상도 원본(특히 교수 사진, 개소식 사진)으로 바꾸면 더 선명해집니다.
 
