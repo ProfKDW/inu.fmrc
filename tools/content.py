@@ -363,6 +363,18 @@ FACILITIES = [
 
 STAGE_IMG = ['em-1.jpg', 'eccc-3.jpg', 'ipcl-3.jpg', 'hpp-1.jpg']
 
+# ---------------------------------------------------------------- home-page photo slideshow
+# Shown until the sheet's "메인사진" tab has approved photos (then the sheet's list is used instead).
+# (file in assets/img, description in Korean, description in English)
+HERO_SLIDES = [
+ ('facility.jpg',  ('전자기 해석 실습실', 'Electromagnetic simulation teaching lab')),
+ ('equip.jpg',     ('전동기 구동 시험 설비', 'Motor drive test bench')),
+ ('eccc-2.jpg',    ('자체 개발한 인버터·제어 보드', 'In-house inverter and controller boards')),
+ ('hpp-setup.jpg', ('고전압·플라즈마 실험 장치', 'High-voltage and plasma apparatus')),
+ ('servers.jpg',   ('해석 서버', 'Analysis servers')),
+]
+HERO_INTERVAL = 6   # seconds each photo stays on screen
+
 # ---------------------------------------------------------------- live data (Google Sheets)
 # Paste the ID of the shared Google Sheet here (the long code between /d/ and /edit in its address),
 # then run  python3 tools/build.py .  Leave empty to show only the content written in this file.

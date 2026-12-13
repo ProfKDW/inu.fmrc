@@ -5,7 +5,8 @@ window.FMRI_CONFIG = {
   "news": "소식",
   "seminars": "세미나",
   "members": "구성원",
-  "faculty": "교수정보"
+  "faculty": "교수정보",
+  "hero": "메인사진"
  },
  "labs": {
   "em": {
@@ -30,7 +31,7 @@ window.FMRI_CONFIG = {
   },
   "inst": {
    "abbr": "연구소",
-   "img": "assets/img/hero-1600.jpg"
+   "img": "assets/img/facility.jpg"
   }
  }
 };

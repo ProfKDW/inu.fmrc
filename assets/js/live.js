@@ -1,5 +1,5 @@
 /* Live content from the shared Google Sheet.
-   Reads four tabs (소식, 세미나, 구성원, 교수정보) and updates the matching parts of the page.
+   Reads five tabs (소식, 세미나, 구성원, 교수정보, 메인사진) and updates the matching parts of the page.
    If the sheet is not connected or cannot be read, the content already in the page stays as it is. */
 (function () {
   'use strict';
@@ -184,6 +184,28 @@
     });
   }
 
+  /* ---------- 메인사진 (home-page slideshow) ---------- */
+  function driveId(u) {
+    var m = String(u || '').match(/(?:drive|docs)\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]{20,})/);
+    return m ? m[1] : '';
+  }
+  function renderHero(rows) {
+    if (!window.FMRIHero) return;
+    var sec = 0;
+    var list = rows.filter(function (r) {
+      var v = num(r['전환 간격(초)']); if (v && !sec) sec = v;
+      return yes(r['게시']) && r['사진 링크'];
+    }).map(function (r, i) { r._o = num(r['순서']) || 1000 + i; return r; })
+      .sort(function (a, b) { return a._o - b._o; })
+      .map(function (r) {
+        var id = driveId(r['사진 링크']), alt = r['설명'] ? r['설명'] + (r['설명(영문)'] ? ' (' + r['설명(영문)'] + ')' : '') : '';
+        if (id) return { src: 'https://lh3.googleusercontent.com/d/' + id + '=w2400', fallback: 'https://drive.google.com/thumbnail?id=' + id + '&sz=w2400', alt: alt };
+        var u = imgUrl(r['사진 링크']);
+        return u ? { src: u, alt: alt } : null;
+      }).filter(Boolean);
+    window.FMRIHero.set(list, sec);
+  }
+
   var T = C.tabs || {};
   function run(tab, required, fn, needed) {
     if (needed && !document.querySelector(needed)) return;
@@ -193,4 +215,5 @@
   run(T.seminars || '세미나', ['게시', '날짜', '제목'], renderSeminars, '[data-live^="seminars"]');
   run(T.members || '구성원', ['연구실', '박사과정', '석사과정'], renderMembers, '[data-live-field="total"],[data-live-field="comp"]');
   run(T.faculty || '교수정보', ['연구실', '이름'], renderFaculty, '[data-live-lab]');
+  run(T.hero || '메인사진', ['게시', '사진 링크'], renderHero, '.hero .slides');
 })();

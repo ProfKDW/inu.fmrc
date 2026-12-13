@@ -74,7 +74,22 @@ html[data-lang="en"] .util a{text-transform:uppercase}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:#0A1838}
-.hero>img{width:100%;height:clamp(380px,40vw,600px);object-fit:cover;object-position:62% 50%}
+.hero .slides{position:relative;height:clamp(380px,40vw,600px)}
+.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease-in-out}
+.hero .slides img.on{opacity:1}
+.slide-ctl{position:absolute;right:20px;bottom:16px;z-index:2;display:flex;align-items:center;gap:12px}
+.slide-ctl[hidden]{display:none}
+.slide-ctl .dots{display:flex;gap:8px}
+.slide-ctl button{border:0;padding:0;cursor:pointer;background:none}
+.slide-ctl .dots button{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.slide-ctl .dots button[aria-current="true"]{background:var(--gold)}
+.slide-ctl .pause{position:relative;width:28px;height:28px;border-radius:50%;background:rgba(10,24,56,.6)}
+.slide-ctl .pause::before,.slide-ctl .pause::after{content:"";position:absolute;top:9px;width:3px;height:10px;background:#fff}
+.slide-ctl .pause::before{left:10px}.slide-ctl .pause::after{left:15px}
+.slide-ctl .pause[aria-pressed="true"]::before{left:11px;width:0;height:0;background:none;border-style:solid;border-width:5px 0 5px 9px;border-color:transparent transparent transparent #fff}
+.slide-ctl .pause[aria-pressed="true"]::after{display:none}
+.slide-ctl button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.hero .slides img{transition:none}}
 .hero .wrap{position:absolute;inset:0;display:flex;align-items:center}
 .hero-box{width:min(520px,100%);background:rgba(255,255,255,.9);border-bottom:7px solid var(--gold);padding:30px 34px 32px;text-align:center}
 .hero-box .emblem{width:112px;height:112px;margin:0 auto 14px}
@@ -288,7 +303,8 @@ html[data-lang="en"] .wbtn{text-transform:uppercase}
   .hero-box .emblem{width:88px;height:88px}
   .site-name{font-size:1.2rem}
   .site-sub{font-size:.76rem}
-  .hero>img{height:230px;object-position:66% 50%}
+  .hero .slides{height:230px}
+  .slide-ctl{top:196px;bottom:auto;right:12px}
   .hero .wrap{position:static;padding:0}
   .hero-box{width:100%;padding:22px 18px 24px}
   .sec{padding:44px 0}
