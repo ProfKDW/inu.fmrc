@@ -5,6 +5,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from content import *
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import hashlib
+def ver(rel):
+    """Short content hash appended to css/js links so browsers fetch a changed file at once."""
+    p = ROOT / rel
+    return hashlib.md5(p.read_bytes()).hexdigest()[:8] if p.exists() else '0'
 IMG = 'assets/img/'
 BUILT = []
 
@@ -116,6 +121,9 @@ FOOTER = f'''<footer class="foot"><div class="wrap">
   <div class="legal">&copy; 2026 {t("인천대학교 퓨처모빌리티연구소", "Future Mobility Research Institute, Incheon National University")}</div>
 </div></footer>'''
 
+import json as _json
+SITECFG_V = hashlib.md5((SHEET_ID + _json.dumps([L['id'] for L in LABS])).encode()).hexdigest()[:8]
+
 def page(fn, title, body, active='', crumbs=None, intro=None):
     tk = '인천대학교 퓨처모빌리티연구소' if fn == 'index.html' else f'{title[0]} | 인천대학교 퓨처모빌리티연구소'
     te = 'Future Mobility Research Institute | Incheon National University' if fn == 'index.html' else f'{title[1]} | INU Future Mobility Research Institute'
@@ -141,7 +149,7 @@ def page(fn, title, body, active='', crumbs=None, intro=None):
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v={ver("assets/css/style.css")}">
 </head>
 <body>
 {header(active)}
@@ -149,9 +157,9 @@ def page(fn, title, body, active='', crumbs=None, intro=None):
 {top}{body}
 </main>
 {FOOTER}
-<script src="assets/js/site-config.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/live.js"></script>
+<script src="assets/js/site-config.js?v={SITECFG_V}"></script>
+<script src="assets/js/main.js?v={ver("assets/js/main.js")}"></script>
+<script src="assets/js/live.js?v={ver("assets/js/live.js")}"></script>
 </body>
 </html>
 '''
