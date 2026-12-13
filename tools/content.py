@@ -10,7 +10,7 @@ LABS = [
   short=('전동기 설계·고장진단', 'Machine design and fault diagnosis'),
   sum=('자동차·산업용 구동시스템을 위한 전동기 설계와 해석, 고장진단을 연구합니다.',
        'Electric machine design, analysis and fault diagnosis for automotive and industrial drive systems.'),
-  pi=('허진 교수', 'Prof. Jin Hur'), pit=('교수, IEEE Fellow', 'Professor, IEEE Fellow'), photo='pi-hur.jpg',
+  pi=('허진 교수', 'Prof. Jin Hur'), pit=('연구소장, 교수, IEEE Fellow', 'Institute Director, Professor, IEEE Fellow'), photo='pi-hur.jpg',
   focus=[('전동기 설계 및 해석', 'Design and analysis of electric machines'),
          ('전동기 고장진단 및 검출', 'Electric motor fault diagnosis and detection'),
          ('자동차용 전동시스템과 전기구동시스템', 'Automotive electric drive systems'),
@@ -33,7 +33,6 @@ LABS = [
   stats=[('120+', ('SCIE 논문', 'SCIE journal papers')), ('240+', ('국제학술대회 발표', 'International conference papers')),
          ('100+', ('국책 R&D 과제', 'National R&D projects')), ('50+', ('기업 R&D 과제', 'Industry R&D projects')),
          ('40+', ('등록 특허', 'Granted patents')), ('20+', ('기술·노하우 이전', 'Technology transfers'))],
-  members=('박사과정 7명, 석사과정 8명(석박통합 3명 포함)', '7 Ph.D. and 8 M.S. students (incl. 3 combined)'), total=15,
   loc=('8호관 439호', 'Bldg. 8, Rm 439'), tel='8432', mail='jinhur@inu.ac.kr',
   web=('emlab.cafe24.com', 'http://emlab.cafe24.com'), hero='lab-em.jpg'),
  dict(
@@ -72,7 +71,6 @@ LABS = [
        ('전력분석기 Yokogawa WT5000, HIOKI PW3390', 'Power analyzers: Yokogawa WT5000, HIOKI PW3390'),
        ('CAN(Vector VN1640), Trace32 기반 제어 로직 개발 환경', 'Control software environment: CAN (Vector VN1640) and Trace32'),
        ('전력 반도체 온도 측정과 발열 관리 시험', 'Thermal management testing of power semiconductors')],
-  members=('박사과정 2명, 석사과정 6명(석박통합 3명 포함), 학부연구생 4명', '2 Ph.D., 6 M.S. (incl. 3 combined) and 4 undergraduate researchers'), total=12,
   loc=('8호관 442호', 'Bldg. 8, Rm 442'), tel='8431', mail='hsyoun@inu.ac.kr',
   web=('sites.google.com/view/inupcl', 'https://sites.google.com/view/inupcl'), hero='lab-ipcl.jpg'),
  dict(
@@ -120,7 +118,6 @@ LABS = [
        ('5.6 kW 개방권선 IPMSM + 5.5 kW 서보 부하기, 4.4 kW SPMSM + 8:1 감속기', '5.6 kW open-end winding IPMSM with 5.5 kW servo load; 4.4 kW SPMSM with 8:1 gearbox'),
        ('전력분석기 Yokogawa WT3000, HIOKI PW3390', 'Power analyzers: Yokogawa WT3000, HIOKI PW3390'),
        ('온도 조건별 전동 오일펌프 응답·소비전력 시험', 'Electric oil pump response and power tests across temperature')],
-  members=('박사과정 3명(석박통합 2명 포함), 석사과정 5명, 학부연구생 4명', '3 Ph.D. (incl. 2 combined), 5 M.S. and 4 undergraduate researchers'), total=12,
   loc=('8호관 451호', 'Bldg. 8, Rm 451'), tel='8766', mail='hg.choi@inu.ac.kr',
   web=('www.inueccc.com', 'http://www.inueccc.com'), hero='lab-eccc.jpg'),
  dict(
@@ -160,7 +157,6 @@ LABS = [
        ('AC 60 Hz / 20 kHz 및 DC 중첩 임펄스 부분방전(PRPD) 측정', 'PRPD measurement at AC 60 Hz and 20 kHz, and with impulses superimposed on DC'),
        ('WR340 도파관과 고출력 마그네트론 기반 플라즈마 방전 시스템, 가스 공급 설비', 'Plasma system with WR340 waveguide and high-power magnetron; gas supply cabinet'),
        ('PEALD 박막 증착, 반도체 파라미터 분석기·LCR·C-V 측정', 'PEALD thin-film deposition; semiconductor parameter analyzer, LCR and C–V meters')],
-  members=('석사과정 3명, 학생연구원 8명', "3 master's students and 8 student researchers"), total=11,
   loc=('9호관 323호', 'Bldg. 9, Rm 323'), tel='8439', mail='woojm@inu.ac.kr',
   web=('hpplab.inu.ac.kr', 'http://hpplab.inu.ac.kr'), hero='lab-hpp.jpg'),
  dict(
@@ -197,7 +193,6 @@ LABS = [
        ('전자기·열·CFD·구조(성형) 연성 해석', 'Coupled electromagnetic, thermal, CFD and structural (forming) analysis'),
        ('유냉식 전동기 시험환경: 구동전동기, 다이나모, 오일 칠러', 'Oil-cooled motor bench: traction motor, dynamometer and oil chiller'),
        ('BEMF·기계손실·부하시험 (20~30 °C, 110~120 °C)', 'BEMF, mechanical-loss and load tests at 20–30 °C and 110–120 °C')],
-  members=('박사과정 4명, 석사과정 6명, 학부연구생 5명', '4 Ph.D., 6 M.S. and 5 undergraduate researchers'), total=15,
   loc=('9호관 421호', 'Bldg. 9, Rm 421'), tel='8965', mail='dwkang@inu.ac.kr',
   web=('www.ecs-lab.co.kr', 'http://www.ecs-lab.co.kr'), hero='lab-ecsl.jpg'),
 ]
@@ -367,3 +362,17 @@ FACILITIES = [
 ]
 
 STAGE_IMG = ['em-1.jpg', 'eccc-3.jpg', 'ipcl-3.jpg', 'hpp-1.jpg']
+
+# ---------------------------------------------------------------- live data (Google Sheets)
+# Paste the ID of the shared Google Sheet here (the long code between /d/ and /edit in its address),
+# then run  python3 tools/build.py .  Leave empty to show only the content written in this file.
+SHEET_ID = ''
+
+# Lab members by program. Used when the sheet is not connected; the "구성원" tab replaces these.
+MEMBERS = {
+ 'em':   dict(phd=7, ms=8, ug=0, sr=0, note=('석박통합 3명 포함', 'incl. 3 combined M.S.–Ph.D.')),
+ 'ipcl': dict(phd=2, ms=6, ug=4, sr=0, note=('석박통합 3명 포함', 'incl. 3 combined M.S.–Ph.D.')),
+ 'eccc': dict(phd=3, ms=5, ug=4, sr=0, note=('석박통합 3명 포함', 'incl. 3 combined M.S.–Ph.D.')),
+ 'hpp':  dict(phd=0, ms=3, ug=0, sr=8, note=('', '')),
+ 'ecsl': dict(phd=4, ms=6, ug=5, sr=0, note=('', '')),
+}

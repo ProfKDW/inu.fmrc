@@ -16,6 +16,35 @@ def img(name, alt='', cls='', lazy=True):
     return f'<img{c} src="{IMG}{name}" alt="{html.escape(alt, quote=True)}"{" loading=\"lazy\"" if lazy else ""}>'
 
 def lab(i): return next(x for x in LABS if x['id'] == i)
+def lf(lab, field, inner, tag='span', attrs=''):
+    """Element the live script may update from the Google Sheet."""
+    return f'<{tag} data-live-lab="{lab}" data-live-field="{field}"{attrs}>{inner}</{tag}>'
+
+def members_total(i):
+    m = MEMBERS[i]; n = m['phd'] + m['ms'] + m['ug'] + m['sr']
+    return t(f'{n}명', str(n))
+
+def members_comp(i):
+    m = MEMBERS[i]
+    ko = [f'{l} {m[k]}명' for k, l in [('phd', '박사과정'), ('ms', '석사과정'), ('ug', '학부연구생'), ('sr', '학생연구원')] if m[k]]
+    en = [f'{m[k]} {l}' for k, l in [('phd', 'Ph.D.'), ('ms', 'M.S.'), ('ug', 'undergraduate researchers'), ('sr', 'student researchers')] if m[k]]
+    k, e = ', '.join(ko), ', '.join(en)
+    if m['note'][0]: k += f' ({m["note"][0]})'
+    if m['note'][1]: e += f' ({m["note"][1]})'
+    return t(k, e)
+
+def pimg(f, alt, lid):
+    return img(f, alt).replace('<img ', f'<img data-live-lab="{lid}" data-live-field="photo" ')
+
+def f_name(L): return lf(L['id'], 'name', t(*L['pi']))
+def f_title(L): return lf(L['id'], 'title', t(*L['pit']))
+def f_mail(L): return lf(L['id'], 'email', L['mail'], 'a', f' href="mailto:{L["mail"]}"')
+def f_phone(L): return lf(L['id'], 'phone', t(f"032-835-{L['tel']}", f"+82-32-835-{L['tel']}"))
+def f_loc(L): return lf(L['id'], 'loc', t(*L['loc']))
+def f_web(L): return lf(L['id'], 'web', L['web'][0], 'a', f' href="{L["web"][1]}" target="_blank" rel="noopener"')
+def f_total(L): return lf(L['id'], 'total', members_total(L['id']))
+def f_comp(L): return lf(L['id'], 'comp', members_comp(L['id']))
+
 def lablinks(ids): return ', '.join(f'<a href="lab-{i}.html">{lab(i)["abbr"]}</a>' for i in ids)
 
 EMBLEM = ('<svg class="emblem" viewBox="0 0 46 52" aria-hidden="true">'
@@ -120,17 +149,23 @@ def page(fn, title, body, active='', crumbs=None, intro=None):
 {top}{body}
 </main>
 {FOOTER}
+<script src="assets/js/site-config.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/live.js"></script>
 </body>
 </html>
 '''
     (ROOT / fn).write_text(doc, encoding='utf-8'); BUILT.append(fn)
 
-def news_list(items):
-    return '<ul class="news">' + ''.join(
+def news_list(items, limit=0):
+    items = items[:limit] if limit else items
+    return f'<ul class="news" data-live="news" data-limit="{limit}">' + ''.join(
         f'<li>{img(f, "")}<div><h3>{t(*ti)}</h3><p>{t(*su)}</p><span class="date">{t(*d)}</span></div></li>' for f, d, ti, su in items) + '</ul>'
 
-def seminars():
+def seminars(limit=0):
+    return f'<div data-live="seminars-upcoming" data-limit="{limit}">' + seminars_inner() + '</div>'
+
+def seminars_inner():
     if not SEMINARS:
         return f'<p class="none">{t("예정된 세미나가 없습니다.", "No upcoming events found.")}</p>'
     return '<ul class="ev">' + ''.join(
@@ -144,7 +179,7 @@ def partners():
 
 # ======================================================================== HOME
 lab_cards = ''.join(
-    f'<a class="lab" href="lab-{L["id"]}.html">{img(L["hero"], L["name"][1])}<b>{L["abbr"]}</b><span>{t(*L["name"])}</span><small>{t(*L["pi"])}</small></a>' for L in LABS)
+    f'<a class="lab" href="lab-{L["id"]}.html">{img(L["hero"], L["name"][1])}<b>{L["abbr"]}</b><span>{t(*L["name"])}</span><small>{f_name(L)}</small></a>' for L in LABS)
 
 page('index.html', ('홈', 'Home'), f'''
 <section class="hero">
@@ -185,12 +220,12 @@ page('index.html', ('홈', 'Home'), f'''
 <section class="sec sec-gray"><div class="wrap cols">
   <div>
     <h2 class="bar-h col-h">{t("소식", "News")}</h2>
-    {news_list(NEWS[:5])}
+    {news_list(NEWS, 5)}
     <a class="arrow-link" href="news.html">{t("소식 더 보기", "More news")}</a>
   </div>
   <div>
     <h2 class="bar-h col-h">{t("세미나", "Seminars")}</h2>
-    {seminars()}
+    {seminars(3)}
     <a class="arrow-link" href="events.html#seminars">{t("전체 세미나", "All seminars")}</a>
     <h2 class="bar-h col-h block-gap">{t("교육 프로그램", "Education programs")}</h2>
     {programs()}
@@ -206,7 +241,7 @@ page('index.html', ('홈', 'Home'), f'''
 
 # ======================================================================== JOIN
 models = ''.join(f'<div><h3>{t(*h)}</h3>{ul(pts)}</div>' for h, pts in MODELS)
-pi_rows = ''.join(f'<tr><td><strong><a href="lab-{L["id"]}.html">{L["abbr"]}</a></strong></td><td>{t(*L["short"])}</td><td>{t(*L["pi"])}</td><td><a href="mailto:{L["mail"]}">{L["mail"]}</a></td></tr>' for L in LABS)
+pi_rows = ''.join(f'<tr><td><strong><a href="lab-{L["id"]}.html">{L["abbr"]}</a></strong></td><td>{t(*L["short"])}</td><td>{f_name(L)}</td><td>{f_mail(L)}</td></tr>' for L in LABS)
 page('join.html', ('참여 안내', 'Join'), f'''
 <div class="page"><div class="wrap">
   <section id="students">
@@ -254,7 +289,7 @@ page('research.html', ('연구 분야', 'Research areas'), f'''
 # ======================================================================== LABS
 lablist = ''.join(
     f'<li><a href="lab-{L["id"]}.html">{img(L["hero"], L["name"][1])}</a><div><p class="ab">{L["abbr"]}</p>'
-    f'<h3><a href="lab-{L["id"]}.html">{t(*L["name"])}</a></h3><p>{t(*L["sum"])}</p><p class="pi">{t(*L["pi"])}, {t(*L["pit"])}</p></div></li>' for L in LABS)
+    f'<h3><a href="lab-{L["id"]}.html">{t(*L["name"])}</a></h3><p>{t(*L["sum"])}</p><p class="pi">{f_name(L)}, {f_title(L)}</p></div></li>' for L in LABS)
 page('labs.html', ('연구실', 'Laboratories'), f'<div class="page"><div class="wrap"><ul class="lablist">{lablist}</ul></div></div>',
      active='research', crumbs=[('research.html', ('연구', 'Research'))],
      intro=('각 연구실은 산업계 또는 국책연구소 경력을 가진 책임교수가 이끌며, 기업 과제를 활발히 수행하고 있습니다.', 'Each laboratory is led by a professor with industry or national-laboratory experience and an active portfolio of partner-funded projects.'))
@@ -271,13 +306,13 @@ for L in LABS:
         b.append(f'<div class="blk"><h4>{t("연구 성과", "Research output")}{note}</h4><div class="stats">' + ''.join(f'<div><b>{n}</b><span>{t(*l)}</span></div>' for n, l in L['stats']) + '</div></div>')
     if 'extra' in L: b.append(f'<div class="blk"><h4>{t(*L["extra"][0])}</h4>{ul(L["extra"][1])}</div>')
     if 'fac' in L: b.append(f'<div class="blk"><h4>{t("연구 인프라", "Facilities")}</h4>{ul(L["fac"])}</div>')
-    side = f'''<div class="side-card"><h4>{t("연구책임자", "Principal investigator")}</h4>{img(L["photo"], L["pi"][1])}<strong>{t(*L["pi"])}</strong><span class="t">{t(*L["pit"])}</span></div>
+    side = f'''<div class="side-card"><h4>{t("연구책임자", "Principal investigator")}</h4>{img(L["photo"], L["pi"][1]).replace("<img ", f'<img data-live-lab="{L["id"]}" data-live-field="photo" ')}<strong>{f_name(L)}</strong><span class="t">{f_title(L)}</span></div>
       <div class="side-card"><h4>{t("연구실 정보", "Lab details")}</h4><dl class="kv">
-        <div><dt>{t("구성원", "Members")}</dt><dd>{t(f"{L['total']}명", str(L['total']))}<br><span style="color:var(--muted)">{t(*L["members"])}</span></dd></div>
-        <div><dt>{t("위치", "Location")}</dt><dd>{t(*L["loc"])}</dd></div>
-        <div><dt>{t("전화", "Phone")}</dt><dd>{t(f"032-835-{L['tel']}", f"+82-32-835-{L['tel']}")}</dd></div>
-        <div><dt>{t("이메일", "Email")}</dt><dd><a href="mailto:{L["mail"]}">{L["mail"]}</a></dd></div>
-        <div><dt>{t("웹사이트", "Website")}</dt><dd><a href="{L["web"][1]}" target="_blank" rel="noopener">{L["web"][0]}</a></dd></div></dl></div>'''
+        <div><dt>{t("구성원", "Members")}</dt><dd>{f_total(L)}<br><span style="color:var(--muted)">{f_comp(L)}</span></dd></div>
+        <div><dt>{t("위치", "Location")}</dt><dd>{f_loc(L)}</dd></div>
+        <div><dt>{t("전화", "Phone")}</dt><dd>{f_phone(L)}</dd></div>
+        <div><dt>{t("이메일", "Email")}</dt><dd>{f_mail(L)}</dd></div>
+        <div><dt>{t("웹사이트", "Website")}</dt><dd>{f_web(L)}</dd></div></dl></div>'''
     labnav = '<div class="labnav">' + ''.join(f'<a href="lab-{x["id"]}.html"{" class=\"here\"" if x is L else ""}>{x["abbr"]}</a>' for x in LABS) + '</div>'
     page(f'lab-{L["id"]}.html', L['name'], f'''
 <div class="page"><div class="wrap">{labnav}{img(L["hero"], L["name"][1], "lab-hero")}
@@ -288,6 +323,8 @@ for L in LABS:
 page('events.html', ('행사', 'Events'), f'''
 <div class="page"><div class="wrap">
   <section id="seminars"><h2 class="bar-h">{t("세미나", "Seminars")}</h2><div style="margin-top:16px">{seminars()}</div>
+    <h3 style="margin-top:36px;font-size:1.1rem">{t("지난 세미나", "Past seminars")}</h3>
+    <div data-live="seminars-past" style="margin-top:10px"><p class="none">{t("지난 세미나 기록이 없습니다.", "No past seminars yet.")}</p></div>
     <p style="margin-top:14px">{t("연구소 세미나와 기술 강연 일정은 이곳에 공지됩니다.", "Institute seminars and technical talks are announced here.")}</p></section>
   <section id="programs"><h2 class="bar-h">{t("교육 프로그램", "Education programs")}</h2><div style="margin-top:16px;max-width:760px">{programs()}</div>
     <p style="margin-top:18px">{t("이론교육을 바탕으로 참여기업 현장캠퍼스에서 실무와 연계하는 교육 모델을 운영합니다.", "Our education model links a theory-based curriculum with practice at partner-company field campuses.")}</p></section>
@@ -323,10 +360,10 @@ page('about.html', ('연구소 소개', 'About Us'), f'''
 
 # ======================================================================== PEOPLE
 people = ''.join(
-    f'<div class="person">{img(p, n[1])}<h3>{t(n[0] + " 교수", "Prof. " + n[1])}</h3><p class="r">{t(*r)}<br><a href="lab-{lid}.html">{lab(lid)["abbr"]}</a></p>'
-    f'<p>{t(*bio)}</p><p class="c"><a href="mailto:{m}">{m}</a><br>{t(f"032-835-{lab(lid)["tel"]}", f"+82-32-835-{lab(lid)["tel"]}")}<br>{t(*lab(lid)["loc"])}</p></div>'
+    f'<div class="person">{pimg(p, n[1], lid)}<h3>{f_name(lab(lid))}</h3><p class="r">{f_title(lab(lid))}<br><a href="lab-{lid}.html">{lab(lid)["abbr"]}</a></p>'
+    f'{lf(lid, "bio", t(*bio), "p")}<p class="c">{f_mail(lab(lid))}<br>{f_phone(lab(lid))}<br>{f_loc(lab(lid))}</p></div>'
     for p, n, r, bio, m, lid in FACULTY)
-rows = ''.join(f'<tr><td><strong><a href="lab-{L["id"]}.html">{L["abbr"]}</a></strong></td><td>{t(*L["pi"])}</td><td>{t(f"{L['total']}명", str(L["total"]))}</td><td>{t(*L["members"])}</td><td><a href="{L["web"][1]}" target="_blank" rel="noopener">{L["web"][0]}</a></td></tr>' for L in LABS)
+rows = ''.join(f'<tr><td><strong><a href="lab-{L["id"]}.html">{L["abbr"]}</a></strong></td><td>{f_name(L)}</td><td>{f_total(L)}</td><td>{f_comp(L)}</td><td>{f_web(L)}</td></tr>' for L in LABS)
 page('people.html', ('교수진', 'Faculty'), f'''
 <div class="page"><div class="wrap">
   <section><h2 class="bar-h center">{t("참여 교수", "Institute Faculty")}</h2><div class="people">{people}</div></section>
@@ -349,8 +386,8 @@ page('centers.html', ('산하 센터·협력 기관', 'Centers and Partners'), f
 
 # ======================================================================== CONTACT
 directory = ''.join(
-    f'<tr><td><strong><a href="lab-{L["id"]}.html">{L["abbr"]}</a></strong></td><td>{t(*L["pi"])}</td><td><a href="mailto:{L["mail"]}">{L["mail"]}</a></td>'
-    f'<td style="white-space:nowrap">{t(f"032-835-{L['tel']}", f"+82-32-835-{L['tel']}")}</td><td>{t(*L["loc"])}</td><td><a href="{L["web"][1]}" target="_blank" rel="noopener">{L["web"][0]}</a></td></tr>' for L in LABS)
+    f'<tr><td><strong><a href="lab-{L["id"]}.html">{L["abbr"]}</a></strong></td><td>{f_name(L)}</td><td>{f_mail(L)}</td>'
+    f'<td style="white-space:nowrap">{f_phone(L)}</td><td>{f_loc(L)}</td><td>{f_web(L)}</td></tr>' for L in LABS)
 page('contact.html', ('연락처·오시는 길', 'Contact and Directions'), f'''
 <div class="page"><div class="wrap">
   <section><div class="three">
@@ -366,4 +403,8 @@ page('contact.html', ('연락처·오시는 길', 'Contact and Directions'), f''
 </div></div>''', active='about', crumbs=[('about.html', ('연구소 소개', 'About Us'))])
 
 (ROOT / 'assets/img/favicon.svg').write_text(EMBLEM.replace('<svg class="emblem"', '<svg xmlns="http://www.w3.org/2000/svg"').replace(' aria-hidden="true"', ''), encoding='utf-8')
+import json
+cfg = {'sheetId': SHEET_ID, 'tabs': {'news': '소식', 'seminars': '세미나', 'members': '구성원', 'faculty': '교수정보'},
+       'labs': {L['id']: {'abbr': L['abbr'], 'img': IMG + L['hero']} for L in LABS} | {'inst': {'abbr': '연구소', 'img': IMG + 'hero-1600.jpg'}}}
+(ROOT / 'assets/js/site-config.js').write_text('/* generated by tools/build.py: edit SHEET_ID in tools/content.py */\nwindow.FMRI_CONFIG = ' + json.dumps(cfg, ensure_ascii=False, indent=1) + ';\n', encoding='utf-8')
 print('built', len(BUILT), 'pages')
