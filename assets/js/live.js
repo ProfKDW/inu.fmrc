@@ -165,10 +165,10 @@
   function renderMembers(rows) {
     rows.forEach(function (r) {
       var k = labKey(r['연구실']); if (!k || k === 'inst') return;
-      var phd = num(r['박사과정']), ms = num(r['석사과정']), ug = num(r['학부연구생']), sr = num(r['학생연구원']);
-      var total = phd + ms + ug + sr;
+      var phd = num(r['박사과정']), ms = num(r['석사과정']), ug = num(r['학부연구생']) + num(r['학생연구원']);   /* 학생연구원 (old column) counts as 학부연구생 */
+      var total = phd + ms + ug;
       var ko = [], en = [];
-      [[phd, '박사과정', 'Ph.D.'], [ms, '석사과정', 'M.S.'], [ug, '학부연구생', 'undergraduate researchers'], [sr, '학생연구원', 'student researchers']]
+      [[phd, '박사과정', 'Ph.D.'], [ms, '석사과정', 'M.S.'], [ug, '학부연구생', 'undergraduate researchers']]
         .forEach(function (x) { if (x[0]) { ko.push(x[1] + ' ' + x[0] + '명'); en.push(x[0] + ' ' + x[2]); } });
       var k1 = ko.join(', '), e1 = en.join(', ');
       if (r['비고']) k1 += ' (' + r['비고'] + ')';

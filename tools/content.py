@@ -382,9 +382,9 @@ SHEET_ID = '11ZqfcTvhqayO6zWBxwPi533ZpMMg_ToL4E4sxR6jH44'
 
 # Lab members by program. Used when the sheet is not connected; the "구성원" tab replaces these.
 MEMBERS = {
- 'em':   dict(phd=7, ms=8, ug=0, sr=0, note=('석박통합 3명 포함', 'incl. 3 combined M.S.–Ph.D.')),
- 'ipcl': dict(phd=2, ms=6, ug=4, sr=0, note=('석박통합 3명 포함', 'incl. 3 combined M.S.–Ph.D.')),
- 'eccc': dict(phd=3, ms=5, ug=4, sr=0, note=('석박통합 3명 포함', 'incl. 3 combined M.S.–Ph.D.')),
- 'hpp':  dict(phd=0, ms=3, ug=0, sr=8, note=('', '')),
- 'ecsl': dict(phd=4, ms=6, ug=5, sr=0, note=('', '')),
+ 'em':   dict(phd=7, ms=8, ug=0, note=('석박통합 3명 포함', 'incl. 3 combined M.S.–Ph.D.')),
+ 'ipcl': dict(phd=2, ms=6, ug=4, note=('석박통합 3명 포함', 'incl. 3 combined M.S.–Ph.D.')),
+ 'eccc': dict(phd=3, ms=5, ug=4, note=('석박통합 3명 포함', 'incl. 3 combined M.S.–Ph.D.')),
+ 'hpp':  dict(phd=0, ms=3, ug=8, note=('', '')),
+ 'ecsl': dict(phd=4, ms=6, ug=5, note=('', '')),
 }
