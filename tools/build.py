@@ -312,8 +312,10 @@ page('index.html', ('홈', 'Home'), f'''
 </div></section>
 
 <section class="closing"><div class="closing-bg" style="background-image:url('{IMG}{HERO_SLIDES[1][0]}')" aria-hidden="true"></div><div class="wrap" data-reveal>
-  {EMBLEM_SEAL}
-  <p class="big">Future Mobility<br>Research Institute</p>
+  <div class="close-lock">
+    {EMBLEM_SEAL}
+    <p class="big" aria-label="Future Mobility Research Institute"><span><b>F</b>uture <b>M</b>obility</span><span><b>R</b>esearch <b>I</b>nstitute</span></p>
+  </div>
   <p class="tagline">{t("전동화 기술로 미래 모빌리티를 앞당기는 인천대학교 퓨처모빌리티연구소가 함께합니다.", "Bringing future mobility closer through electrification, at Incheon National University.")}</p>
   <div class="close-btns">
     <a class="pill light" href="join.html#students">{t("학생 지원", "Become a student")}</a>
