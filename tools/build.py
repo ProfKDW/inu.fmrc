@@ -5,7 +5,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from content import *
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-import hashlib
+import hashlib, math
 def ver(rel):
     """Short content hash appended to css/js links so browsers fetch a changed file at once."""
     p = ROOT / rel
@@ -82,43 +82,37 @@ DESC = ('인천대학교 퓨처모빌리티연구소: 전기차·로봇·UAM을 
 
 def header(active):
     return f'''<a class="skip" href="#main">{t("본문으로 건너뛰기", "Skip to main content")}</a>
-<div class="util"><div class="wrap">
-  <a href="https://www.inu.ac.kr" target="_blank" rel="noopener">{t("인천대학교", "Incheon National University")}</a>
-  <div class="util-r">
-    <a class="hide-s" href="https://elec.inu.ac.kr" target="_blank" rel="noopener">{t("전기공학과", "Electrical Engineering")}</a>
-    <a class="hide-s" href="join.html#industry">{t("산학협력 문의", "Partner with us")}</a>
-    <a href="contact.html">{t("연락처", "Contact")}</a>
+<header class="head"><div class="head-in">
+  <a class="brand" href="index.html">{EMBLEM_MARK}
+    <span><span class="site-name">{t("퓨처모빌리티연구소", "Future Mobility Research Institute")}</span>
+    <span class="site-sub">{t("인천대학교", "Incheon National University")}</span></span></a>
+  <nav class="nav" id="nav" aria-label="Main menu"><ul>{nav_html(active)}</ul></nav>
+  <div class="head-r">
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-set-lang="ko" aria-pressed="true" lang="ko">KOR</button>
       <button type="button" data-set-lang="en" aria-pressed="false" lang="en">ENG</button>
     </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
-</div></div>
-<header class="head"><div class="wrap">
-  <a class="brand" href="index.html">{EMBLEM_MARK}
-    <span><span class="site-name">{t("퓨처모빌리티연구소", "Future Mobility Research Institute")}</span>
-    <span class="site-sub">{t("인천대학교 Future Mobility Research Institute", "Incheon National University")}</span></span></a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">{t("메뉴", "Menu")}</button>
-</div>
-<nav class="nav" id="nav" aria-label="Main menu"><div class="wrap"><ul>{nav_html(active)}</ul></div></nav>
-</header>'''
+</div></header>'''
 
-FOOTER = f'''<footer class="foot"><div class="wrap">
-  <div class="foot-grid">
-    <div class="fb">{EMBLEM_SEAL_REV}<b>{t("인천대학교<br>퓨처모빌리티연구소", "Future Mobility Research Institute<br>Incheon National University")}</b></div>
-    <div><h4>{t("바로가기", "Other links")}</h4><ul>
-      <li><a href="labs.html">{t("연구실", "Laboratories")}</a></li>
-      <li><a href="news.html">{t("소식", "News")}</a></li>
-      <li><a href="https://www.inu.ac.kr" target="_blank" rel="noopener">{t("인천대학교", "Incheon National University")}</a></li>
-      <li><a href="https://elec.inu.ac.kr" target="_blank" rel="noopener">{t("인천대학교 전기공학과", "Department of Electrical Engineering")}</a></li>
-    </ul></div>
-    <div><h4>{t("연락처", "Contact us")}</h4>
-      <p>{t("(22012) 인천광역시 연수구 아카데미로 119<br>인천대학교 전기공학과", "Dept. of Electrical Engineering<br>Incheon National University<br>119 Academy-ro, Yeonsu-gu, Incheon 22012")}</p>
-      <p><a href="mailto:jinhur@inu.ac.kr">{t("이메일 문의", "Email us")}</a></p>
-      <p>{t("전화: 032-835-8432", "Phone: +82-32-835-8432")}</p>
-    </div>
+FOOTER = f'''<footer class="foot"><div class="wrap foot-grid">
+  <div class="fb">
+    <p class="fw">Future Mobility<br>Research Institute</p>
+    <p class="fk">{t("인천대학교 퓨처모빌리티연구소", "Incheon National University")}</p>
   </div>
-  <div class="legal">&copy; 2026 {t("인천대학교 퓨처모빌리티연구소", "Future Mobility Research Institute, Incheon National University")}</div>
+  <div class="fc">
+    <ul class="fl">
+      <li><a href="https://www.inu.ac.kr" target="_blank" rel="noopener">{t("인천대학교", "Incheon National University")}</a></li>
+      <li><a href="https://elec.inu.ac.kr" target="_blank" rel="noopener">{t("전기공학과", "Electrical Engineering")}</a></li>
+      <li><a href="join.html#industry">{t("산학협력 문의", "Partner with us")}</a></li>
+      <li><a href="contact.html">{t("오시는 길", "Directions")}</a></li>
+    </ul>
+    <p>{t("(22012) 인천광역시 연수구 아카데미로 119 인천대학교 전기공학과", "Dept. of Electrical Engineering, Incheon National University, 119 Academy-ro, Yeonsu-gu, Incheon 22012, Korea")}</p>
+    <p>{t("전화 032-835-8432", "Phone +82-32-835-8432")} <span class="dot">|</span> <a href="mailto:jinhur@inu.ac.kr">jinhur@inu.ac.kr</a></p>
+    <p class="copy">&copy; 2026 {t("인천대학교 퓨처모빌리티연구소", "Future Mobility Research Institute, Incheon National University")}</p>
+  </div>
+  <ul class="fn">{''.join(f'<li><a href="{h}">{t(*l)}</a></li>' for _, h, l, _s in NAV)}</ul>
 </div></footer>'''
 
 import json as _json
@@ -131,13 +125,14 @@ def page(fn, title, body, active='', crumbs=None, intro=None):
     if fn != 'index.html':
         cr = [('index.html', ('홈', 'Home'))] + list(crumbs or [])
         trail = '<span class="sep">/</span>'.join(f'<a href="{h}">{t(*l)}</a>' for h, l in cr) + f'<span class="sep">/</span>{t(*title)}'
-        top = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb">{trail}</nav>'
-               f'<div class="page-head"><h1 class="bar-h">{t(*title)}</h1>' + (f'<p>{t(*intro)}</p>' if intro else '') + '</div></div>')
+        top = (f'<section class="banner"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb">{trail}</nav>'
+               f'<h1>{t(*title)}</h1>' + (f'<p>{t(*intro)}</p>' if intro else '') + '</div></section>')
     doc = f'''<!DOCTYPE html>
 <html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
 <title data-ko="{tk}" data-en="{te}">{tk}</title>
 <meta name="description" content="{DESC}">
 <meta property="og:type" content="website">
@@ -151,7 +146,7 @@ def page(fn, title, body, active='', crumbs=None, intro=None):
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css?v={ver("assets/css/style.css")}">
 </head>
-<body>
+<body class="{"is-home" if fn == "index.html" else "is-inner"}">
 {header(active)}
 <main id="main">
 {top}{body}
@@ -194,62 +189,137 @@ hero_slides = ''.join(
     f'<img src="{IMG}{f}?v={ver("assets/img/" + f)}" alt="{ko} ({en})"' + (' class="on"' if i == 0 else ' loading="lazy"') + '>'
     for i, (f, (ko, en)) in enumerate(HERO_SLIDES))
 
+def stator_dots(size=760):
+    """Decorative ring of dots in the shape of a motor stator (36 slots), for the dark figures section."""
+    c = size / 2; out = []
+    for r, n, op in ((360, 180, .35), (338, 160, .5), (316, 150, .6)):           # yoke
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            out.append(f'<circle cx="{c + r*math.cos(a):.1f}" cy="{c + r*math.sin(a):.1f}" r="2.1" opacity="{op}"/>')
+    for k in range(36):                                                           # teeth
+        a0 = 2 * math.pi * k / 36
+        for r in range(296, 226, -12):
+            for j in (-1, 0, 1):
+                a = a0 + j * 0.022 * 300 / r
+                out.append(f'<circle cx="{c + r*math.cos(a):.1f}" cy="{c + r*math.sin(a):.1f}" r="1.9" opacity="{.25 + (r - 226) / 70 * .5:.2f}"/>')
+    for r, n in ((196, 90), (150, 70)):                                           # rotor
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            out.append(f'<circle cx="{c + r*math.cos(a):.1f}" cy="{c + r*math.sin(a):.1f}" r="1.6" opacity=".22"/>')
+    return f'<svg class="stator" viewBox="0 0 {size} {size}" aria-hidden="true" fill="#4F8BFF">{"".join(out)}</svg>'
+
+import random as _r
+_r.seed(7)
+_pts = [(_r.uniform(0, 1440), _r.uniform(40, 200)) for _ in range(34)]
+NET_SVG = ''.join(f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{x2:.0f}" y2="{y2:.0f}"/>' for i, (x1, y1) in enumerate(_pts)
+                  for (x2, y2) in _pts[i + 1:] if (x1 - x2) ** 2 + (y1 - y2) ** 2 < 190 ** 2) + \
+          ''.join(f'<line class="drop" x1="{x:.0f}" y1="0" x2="{x:.0f}" y2="{y:.0f}"/>' for x, y in _pts[::3]) + \
+          ''.join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{3.2 if i % 3 == 0 else 2}"/>' for i, (x, y) in enumerate(_pts))
+
+RING = [('설계·해석', 'Design & analysis'), ('구동·제어', 'Drive & control'), ('전력변환', 'Power conversion'), ('펄스·보호', 'Pulse & protection')]  # clockwise from top-left
+def chain_ring():
+    """Electrification-chain ring: four arc segments with labels on the arcs, research areas in the middle."""
+    c, ro, ri = 250, 238, 168; parts = []
+    for k, (ko, en) in enumerate(RING):
+        a0 = math.radians(-180 + 90 * k + 1.2); a1 = math.radians(-180 + 90 * (k + 1) - 1.2)
+        p = lambda r, a: f'{c + r*math.cos(a):.2f},{c + r*math.sin(a):.2f}'
+        parts.append(f'<path class="seg seg{k}" d="M{p(ro, a0)} A{ro},{ro} 0 0 1 {p(ro, a1)} L{p(ri, a1)} A{ri},{ri} 0 0 0 {p(ri, a0)} Z"/>')
+        rm = (ro + ri) / 2 - 7; bottom = k in (2, 3)
+        if bottom:   # text on the lower half reads left to right along a reversed arc
+            parts.append(f'<path id="arc{k}" d="M{p(rm + 14, a1)} A{rm + 14},{rm + 14} 0 0 0 {p(rm + 14, a0)}" fill="none"/>')
+        else:
+            parts.append(f'<path id="arc{k}" d="M{p(rm, a0)} A{rm},{rm} 0 0 1 {p(rm, a1)}" fill="none"/>')
+        for cls, txt in (('ko', ko), ('en', en)):
+            parts.append(f'<text class="{cls}"><textPath href="#arc{k}" startOffset="50%" text-anchor="middle">{txt}</textPath></text>')
+    return f'<svg class="ring-svg" viewBox="0 0 500 500" aria-hidden="true">{"".join(parts)}</svg>'
+
+# each lab sits beside its ring segment; EM Lab (design and drive) sits on top between the two
+LAB_POS = {'em': (50, 11), 'ecsl': (12, 40), 'eccc': (88, 40), 'hpp': (21, 86), 'ipcl': (79, 86)}
+orbit_labs = ''.join(
+    f'<a class="orb" href="lab-{L["id"]}.html" style="--x:{LAB_POS[L["id"]][0]}%;--y:{LAB_POS[L["id"]][1]}%">'
+    f'<span class="ph">{img(L["hero"], "")}</span><b>{L["abbr"]}</b><span class="d">{t(*L["short"])}</span></a>' for L in LABS)
+
+FIGS = [('5', '', ('교수 연구실', 'Laboratories')), ('5', '', ('산하 센터', 'Affiliated centers')),
+        ('50', '+', ('참여 연구 인력', 'Researchers')), ('21', '', ('부트캠프 참여기업', 'Bootcamp companies'))]
+figs = ''.join(f'<li class="f{i}"><b data-count="{n}" data-suffix="{sx}">{n}{sx}</b><span>{t(*lb)}</span></li>' for i, (n, sx, lb) in enumerate(FIGS))
+
 page('index.html', ('홈', 'Home'), f'''
 <section class="hero">
   <div class="slides" data-interval="{HERO_INTERVAL}" aria-roledescription="carousel" aria-label="연구소 사진">{hero_slides}</div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap hero-txt">
+    <h1><span class="l1">{t("미래 모빌리티의 최첨단 전동화 기술을 선도하는", "Leading advanced electrification technology for future mobility")}</span>
+        <span class="l2">{t("인천대학교<br>퓨처모빌리티연구소", "INU Future Mobility<br>Research Institute")}</span></h1>
+    <p>{t("전동기 설계부터 구동·제어, 전력변환, 전자기 보호까지 전기차·로봇·UAM을 움직이는 전동화 기술을 연구합니다.",
+          "From machine design to drive control, power conversion and electromagnetic protection: the electrification technology that moves EVs, robots and UAM.")}</p>
+  </div>
   <div class="slide-ctl" hidden><span class="dots"></span><button type="button" class="pause" aria-label="사진 넘김 멈춤" aria-pressed="false"></button></div>
-  <div class="wrap"><div class="hero-box">
-    {EMBLEM_SEAL}
-    <h1>{t("미래 모빌리티의 최첨단<br>전동화 기술을 선도하는<span class=\"l2\">인천대학교 퓨처모빌리티연구소</span>",
-           "Leading advanced electrification technology for future mobility<span class=\"l2\">INU Future Mobility Research Institute</span>")}</h1>
-  </div></div>
+  <a class="scroll-cue" href="#about-inst" aria-label="아래로 스크롤 / Scroll down"><span></span></a>
 </section>
 
-<section class="sec"><div class="wrap">
-  <div class="intro"><p>{t(
-    "인천대학교 퓨처모빌리티연구소는 정부와 산업계의 지원으로 설립된 전동 구동·미래 모빌리티 대학 연구거점입니다. 2024년 12월 개소했으며, 전기공학과의 다섯 연구실과 50명 이상의 연구 인력이 전동기 설계, 모터 구동·제어, 전력변환, 고전력 펄스·전자기 보호에 이르는 전동화 전주기를 함께 연구합니다. 전기차, 자율주행차, PAV, UAM, 로봇을 위한 기술을 개발해 산업계로 이전하고, 학부부터 박사과정까지 미래차 R&D 인재를 양성합니다.",
-    "The Future Mobility Research Institute at Incheon National University is a university research hub for electric drive systems and future mobility, established with government and industry support and opened in December 2024. Five laboratories in the Department of Electrical Engineering and more than fifty researchers work across the full electrification chain: electric machine design, motor drive and control, power conversion, and high-power pulse and electromagnetic protection. We develop and transfer technology for EVs, autonomous vehicles, PAV, UAM and robots, and train future-mobility R&D talent from the undergraduate level through the Ph.D.")}</p></div>
-  <ul class="figs">
-    <li><b>5</b><span>{t("교수 연구실", "Laboratories")}</span></li>
-    <li><b>5</b><span>{t("산하 센터", "Affiliated centers")}</span></li>
-    <li><b>50+</b><span>{t("참여 연구 인력", "Researchers")}</span></li>
-    <li><b>21</b><span>{t("부트캠프 참여기업", "Bootcamp companies")}</span></li>
-  </ul>
-</div></section>
-
-<section class="sec" style="padding-top:0"><div class="wrap">
-  <h2 class="bar-h center">{t("연구실", "Laboratories")}</h2>
-  <div class="labs">{lab_cards}</div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2 class="bar-h center">{t("퓨처모빌리티연구소와 함께하기", "Join the Institute")}</h2>
-  <div class="band-btns">
-    <a class="wbtn" href="join.html#students">{t("학생 지원", "Become a student")}</a>
-    <a class="wbtn" href="join.html#industry">{t("기업 협력", "Become a partner")}</a>
-    <a class="wbtn" href="contact.html#visit">{t("방문 안내", "Visit us")}</a>
+<section class="dark" id="about-inst"><div class="wrap">
+  <p class="statement" data-reveal>{t(
+    "다섯 연구실과 50명 이상의 연구 인력이 <br>전동기 설계부터 구동·제어, 전력변환, <br>고전력 펄스·전자기 보호까지 <br>전동화 전주기를 함께 연구합니다.",
+    "Five laboratories and more than fifty researchers <br>work across the full electrification chain: <br>machine design, drive and control, <br>power conversion and electromagnetic protection.")}</p>
+  <div class="figs-wrap" data-reveal>
+    {stator_dots()}
+    <ul class="figs2">{figs}</ul>
   </div>
 </div></section>
 
-<section class="sec sec-gray"><div class="wrap cols">
-  <div>
-    <h2 class="bar-h col-h">{t("소식", "News")}</h2>
-    {news_list(NEWS, 5)}
-    <a class="arrow-link" href="news.html">{t("소식 더 보기", "More news")}</a>
+<section class="volt"><div class="wrap">
+  <div class="volt-head" data-reveal>
+    <h2>{t("하나의 연구소에서 잇는<br>전동화 전주기", "The full electrification chain,<br>in one institute")}</h2>
+    <p>{t(
+      "2024년 12월 정부와 산업계의 지원으로 개소한 전동 구동·미래 모빌리티 대학 연구거점입니다. 전기차, 자율주행차, PAV, UAM, 로봇을 위한 기술을 개발해 산업계로 이전하고, 학부부터 박사과정까지 미래차 R&D 인재를 양성합니다.",
+      "Opened in December 2024 with government and industry support, the Institute is a university hub for electric drive systems and future mobility. We develop and transfer technology for EVs, autonomous vehicles, PAV, UAM and robots, and train R&D talent from the undergraduate level through the Ph.D.")}</p>
   </div>
-  <div>
-    <h2 class="bar-h col-h">{t("세미나", "Seminars")}</h2>
-    {seminars(3)}
-    <a class="arrow-link" href="events.html#seminars">{t("전체 세미나", "All seminars")}</a>
-    <h2 class="bar-h col-h block-gap">{t("교육 프로그램", "Education programs")}</h2>
-    {programs()}
-    <a class="arrow-link" href="events.html#programs">{t("교육 프로그램 안내", "All programs")}</a>
+  <div class="orbit" data-reveal>
+    <div class="ring">{chain_ring()}
+      <div class="ring-c"><b>{t("전동화 전주기", "Electrification chain")}</b>
+        <span>{t("전동기", "Electric machines")}</span><span>{t("인버터·구동 제어", "Inverters and drive control")}</span>
+        <span>{t("컨버터·충전기", "Converters and chargers")}</span><span>{t("낙뢰·EMP 보호", "Lightning and EMP protection")}</span>
+        <a href="research.html">{t("연구 분야 보기", "Research areas")}</a></div>
+    </div>
+    {orbit_labs}
+  </div>
+</div>
+<svg class="net" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">{NET_SVG}</svg>
+</section>
+
+<section class="whats"><div class="wrap whats-grid">
+  <div class="whats-side">
+    <h2>{t("소식", "What’s new")}</h2>
+    <ul class="whats-nav">
+      <li><a href="news.html">{t("연구소 소식", "News")}</a></li>
+      <li><a href="events.html#seminars">{t("세미나", "Seminars")}</a></li>
+      <li><a href="events.html#programs">{t("교육 프로그램", "Education programs")}</a></li>
+    </ul>
+    <a class="pill" href="news.html">{t("더 보기", "View more")} <span aria-hidden="true">+</span></a>
+  </div>
+  <div class="whats-main">
+    {news_list(NEWS, 5).replace('class="news"', 'class="news feature"')}
+    <div class="whats-two">
+      <div><h3 class="mini-h">{t("예정된 세미나", "Upcoming seminars")}</h3>{seminars(3)}</div>
+      <div><h3 class="mini-h">{t("교육 프로그램", "Education programs")}</h3>{programs()}</div>
+    </div>
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <h2 class="bar-h center">{t("지원·협력 기관", "Sponsors and partners")}</h2>
+<section class="partners"><div class="wrap">
+  <h2 class="mini-h center">{t("지원·협력 기관", "Sponsors and partners")}</h2>
   {partners()}
+</div></section>
+
+<section class="closing"><div class="closing-bg" style="background-image:url('{IMG}{HERO_SLIDES[1][0]}')" aria-hidden="true"></div><div class="wrap" data-reveal>
+  {EMBLEM_SEAL}
+  <p class="big">Future Mobility<br>Research Institute</p>
+  <p class="tagline">{t("전동화 기술로 미래 모빌리티를 앞당기는 인천대학교 퓨처모빌리티연구소가 함께합니다.", "Bringing future mobility closer through electrification, at Incheon National University.")}</p>
+  <div class="close-btns">
+    <a class="pill light" href="join.html#students">{t("학생 지원", "Become a student")}</a>
+    <a class="pill light" href="join.html#industry">{t("기업 협력", "Become a partner")}</a>
+    <a class="pill light" href="contact.html#visit">{t("방문 안내", "Visit us")}</a>
+  </div>
 </div></section>
 ''')
 
