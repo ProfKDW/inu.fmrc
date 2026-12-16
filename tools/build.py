@@ -144,8 +144,47 @@ TABS = {'home': '홈_기본정보', 'hero': '홈_메인사진', 'figs': '홈_메
         'members': '연구소소개_구성원', 'centers': '연구소소개_산하센터', 'partners': '연구소소개_협력기관', 'contact': '연구소소개_연락처'}
 SITECFG_V = hashlib.md5((SHEET_ID + _json.dumps([L['id'] for L in LABS])).encode()).hexdigest()[:8]
 
+import re as _re
+def _plain(s): return _re.sub(r'\s+', ' ', html.unescape(_re.sub(r'<[^>]+>', ' ', s))).strip()
+def _url(fn): return SITE_URL + '/' + ('' if fn == 'index.html' else fn)
+
+def seo_head(fn, tk, title, crumbs, intro):
+    """Tags that let search portals (Naver, Google, Daum) index the page: description, canonical address, preview card, structured data."""
+    home = fn == 'index.html'
+    desc = DESC if home or not intro else _plain(f'{title[0]}: {intro[0]} 인천대학교 퓨처모빌리티연구소(퓨처모빌리티 연구소).')
+    e = lambda s: html.escape(s, quote=True)
+    image = f'{SITE_URL}/assets/img/{HERO_SLIDES[0][0]}'
+    if home:
+        ld = [{'@context': 'https://schema.org', '@type': 'ResearchOrganization', '@id': SITE_URL + '/#org',
+               'name': '인천대학교 퓨처모빌리티연구소',
+               'alternateName': ['퓨처모빌리티연구소', '퓨처모빌리티 연구소', '인천대 퓨처모빌리티연구소', 'INU Future Mobility Research Institute', 'Future Mobility Research Institute'],
+               'url': SITE_URL + '/', 'logo': SITE_URL + '/assets/img/apple-touch-icon.png', 'image': image, 'description': DESC,
+               'parentOrganization': {'@type': 'CollegeOrUniversity', 'name': '인천대학교', 'alternateName': 'Incheon National University', 'url': 'https://www.inu.ac.kr'},
+               'address': {'@type': 'PostalAddress', 'streetAddress': '아카데미로 119 인천대학교 전기공학과', 'addressLocality': '연수구', 'addressRegion': '인천광역시', 'postalCode': '22012', 'addressCountry': 'KR'}},
+              {'@context': 'https://schema.org', '@type': 'WebSite', 'name': '인천대학교 퓨처모빌리티연구소', 'alternateName': 'INU Future Mobility Research Institute',
+               'url': SITE_URL + '/', 'inLanguage': ['ko', 'en'], 'publisher': {'@id': SITE_URL + '/#org'}}]
+    else:
+        trail = [('index.html', ('홈', 'Home'))] + list(crumbs or []) + [(fn, title)]
+        ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList',
+               'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': l[0], 'item': _url(h.split('#')[0])} for i, (h, l) in enumerate(trail)]}]
+    verify = ''
+    if NAVER_VERIFY: verify += f'<meta name="naver-site-verification" content="{e(NAVER_VERIFY)}">\n'
+    if GOOGLE_VERIFY: verify += f'<meta name="google-site-verification" content="{e(GOOGLE_VERIFY)}">\n'
+    return f'''<meta name="description" content="{e(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{_url(fn)}">
+{verify}<meta property="og:type" content="website">
+<meta property="og:site_name" content="인천대학교 퓨처모빌리티연구소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="{_url(fn)}">
+<meta property="og:title" content="{e(tk)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{image}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{_json.dumps(ld, ensure_ascii=False)}</script>'''
+
 def page(fn, title, body, active='', crumbs=None, intro=None, introkv=None, introkey='소개 문구', labid=None):
-    tk = '인천대학교 퓨처모빌리티연구소' if fn == 'index.html' else f'{title[0]} | 인천대학교 퓨처모빌리티연구소'
+    tk = '인천대학교 퓨처모빌리티연구소 | Future Mobility Research Institute' if fn == 'index.html' else f'{title[0]} | 인천대학교 퓨처모빌리티연구소'
     te = 'Future Mobility Research Institute | Incheon National University' if fn == 'index.html' else f'{title[1]} | INU Future Mobility Research Institute'
     top = ''
     if fn != 'index.html':
@@ -161,11 +200,7 @@ def page(fn, title, body, active='', crumbs=None, intro=None, introkv=None, intr
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add("js")</script>
 <title data-ko="{tk}" data-en="{te}">{tk}</title>
-<meta name="description" content="{DESC}">
-<meta property="og:type" content="website">
-<meta property="og:title" content="{te}">
-<meta property="og:description" content="{DESC}">
-<meta property="og:image" content="assets/img/{HERO_SLIDES[0][0]}">
+{seo_head(fn, tk, title, crumbs, intro)}
 <meta name="theme-color" content="#123E8C">
 <link rel="icon" href="assets/img/favicon.ico?v={ver("assets/img/favicon.ico")}" sizes="any">
 <link rel="icon" href="assets/img/favicon.svg?v={ver("assets/img/favicon.svg")}" type="image/svg+xml">
@@ -548,4 +583,21 @@ cfg = {'sheetId': SHEET_ID, 'tabs': TABS,
 GUIDE = [['탭', '홈페이지 위치', '작성 방법'], ['홈_기본정보', '홈 첫 화면 문구, 검은 영역 문장, 전주기 설명, 마무리 문구', '내용(국문)과 내용(영문)만 고칩니다. 줄바꿈은 셀 안에서 Alt+Enter(맥은 Option+Enter).'], ['홈_메인사진', '홈 첫 화면 사진 슬라이드', '게시가 Y인 사진만 순서대로 보입니다. 사진은 구글 드라이브 공유 링크.'], ['홈_메인숫자', '홈 검은 영역의 숫자 4개', '숫자, 뒤에 붙는 글자, 설명.'], ['참여안내_기본정보', '참여 안내 페이지 문구, 협력 문의 이메일', ''], ['참여안내_협력방식', '참여 안내 > 기업 협력의 협력 방식 상자', '같은 구분끼리 한 상자로 묶입니다. 한 행이 한 항목입니다.'], ['참여안내_강점', '참여 안내 > 기업 협력 아래 세 칸', '제목과 설명.'], ['연구_기본정보', '연구 분야·연구실 페이지 첫 소개 문구', ''], ['연구_연구분야', '연구 분야 페이지의 네 분야', '같은 분야끼리 묶이고, 한 행이 한 항목입니다. 연구실·사진 링크는 분야의 첫 행에 씁니다.'], ['연구_적용분야', '연구 분야 > 적용 분야', ''], ['연구_연구인프라', '연구 분야 > 연구 인프라', '사진 링크는 드라이브 공유 링크 또는 facility.jpg 같은 파일 이름.'], ['연구_산학협력역량', '연구 분야 > 산학 협력 역량 표', '연구실은 EM Lab, IPCL처럼 약칭을 쉼표로 구분합니다.'], ['연구_연구실', '연구실 이름·분야·소개·대표 사진 (홈, 연구실 목록, 연구실 페이지)', '연구실 칸은 약칭(EM Lab, IPCL, ECCC, HPP Lab, ECSL)을 그대로 둡니다.'], ['연구_연구실상세', '각 연구실 페이지의 연구 방향, 대표 연구, 사진, 주요 논문, 연구 성과, 기타, 연구 인프라', '구분 칸으로 영역을 정하고 한 행에 한 항목을 씁니다. 대표 연구는 묶음(과제명)·부제로, 연구 성과는 묶음에 숫자를 씁니다.'], ['행사_기본정보', '행사 페이지 안내 문구', ''], ['행사_세미나', '홈·행사 페이지의 세미나', '게시가 TRUE인 행만 보입니다.'], ['행사_교육프로그램', '홈·행사 페이지의 교육 프로그램', ''], ['소식_소식', '홈(최신 5건)과 소식 페이지', '게시가 TRUE인 행만 보입니다.'], ['연구소소개_기본정보', '연구소 소개 미션 문장, 인사말, 연구소장, 사진 설명 등', ''], ['연구소소개_미션', '연구소 소개 > 미션 네 칸', ''], ['연구소소개_연혁', '연구소 소개 > 연혁', '위에서부터 순서대로 보입니다.'], ['연구소소개_교수진', '교수진 페이지, 연구실 페이지, 연락처 표', '이름, 직위, 이메일, 전화, 위치, 웹사이트, 사진, 약력.'], ['연구소소개_구성원', '연구실별 인원 수', '박사과정·석사과정·학부연구생 숫자.'], ['연구소소개_산하센터', '산하 센터 표', '구분: 정부지원 또는 민간지원.'], ['연구소소개_협력기관', '홈과 센터 페이지의 지원·협력 기관', '같은 구분끼리 묶입니다.'], ['연구소소개_연락처', '연락처 페이지와 모든 페이지 바닥글의 주소·전화·이메일', ''], [''], ['공통', '(영문) 칸', '영어 화면(ENG)에 나옵니다. 비워 두면 국문이 보입니다.'], ['공통', '탭 이름과 1행 제목', '바꾸지 마세요. 홈페이지가 이 이름으로 내용을 찾습니다.'], ['공통', '빈 탭', '행이 하나도 없으면 홈페이지에 들어 있는 기본 내용이 보입니다.']]
 SEED = {'사용 안내': {'head': GUIDE[0], 'rows': GUIDE[1:]}, **SEED}
 (ROOT / 'tools/sheet-seed.json').write_text(json.dumps(SEED, ensure_ascii=False, indent=1), encoding='utf-8')
-print('built', len(BUILT), 'pages')
+
+# ---- files search portals read first: robots.txt (crawling allowed) and sitemap.xml (list of every page)
+import subprocess
+def _lastmod(fn):
+    """Date of the page's last committed change, so the sitemap does not change on every build."""
+    try:
+        d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', fn], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except OSError:
+        d = ''
+    return d
+def _sm(fn):
+    d = _lastmod(fn)
+    pr = '1.0' if fn == 'index.html' else ('0.6' if fn.startswith('lab-') else '0.8')
+    return f'  <url><loc>{_url(fn)}</loc>' + (f'<lastmod>{d}</lastmod>' if d else '') + f'<priority>{pr}</priority></url>'
+(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                  + '\n'.join(_sm(fn) for fn in BUILT) + '\n</urlset>\n', encoding='utf-8')
+(ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n', encoding='utf-8')
+print('built', len(BUILT), 'pages + sitemap.xml, robots.txt')

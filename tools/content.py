@@ -375,6 +375,14 @@ HERO_SLIDES = [
 ]
 HERO_INTERVAL = 6   # seconds each photo stays on screen
 
+# ---------------------------------------------------------------- search engines (Naver, Google, Daum ...)
+# The public address of the site, without a trailing slash. Used for canonical links, sitemap.xml and robots.txt.
+SITE_URL = 'https://fmri.inu.ac.kr'
+# Ownership codes from the portals' webmaster tools. Paste only the code inside content="..." of the
+# meta tag they give you, then run  python3 tools/build.py .  Leave empty until you have one.
+NAVER_VERIFY = ''    # 네이버 서치어드바이저 > 사이트 등록 > 소유확인 > HTML 태그
+GOOGLE_VERIFY = ''   # Google Search Console > 속성 추가(URL 접두어) > HTML 태그
+
 # ---------------------------------------------------------------- live data (Google Sheets)
 # Paste the ID of the shared Google Sheet here (the long code between /d/ and /edit in its address),
 # then run  python3 tools/build.py .  Leave empty to show only the content written in this file.

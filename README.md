@@ -93,3 +93,23 @@ HTML 파일을 직접 고치면 `build.py` 실행 시 덮어쓰이므로 주의�
 
 위 IP는 연구소 전용 서버가 아니라 GitHub Pages 공용 주소입니다.
 출처: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
+
+## 포털 검색 등록 (네이버·구글)
+
+`build.py`가 검색 로봇용 파일과 태그를 함께 만듭니다.
+
+- `robots.txt`: 모든 검색 로봇의 수집 허용, 사이트맵 위치 안내
+- `sitemap.xml`: 전체 페이지 목록
+- 각 페이지 `<head>`: 페이지별 설명(description), 대표 주소(canonical), 미리보기(og) 태그, 구조화 데이터
+
+사이트 주소가 바뀌면 `tools/content.py`의 `SITE_URL`을 고치고 다시 빌드합니다.
+
+포털에 사이트를 알리는 등록은 계정 주인이 직접 해야 합니다. 도메인 연결과 **Enforce HTTPS**가 끝난 뒤 진행하세요.
+
+1. **네이버**: [서치어드바이저](https://searchadvisor.naver.com) → 웹마스터 도구 → `https://fmri.inu.ac.kr` 등록 → 소유확인에서 **HTML 태그** 선택
+   → 태그의 `content="..."` 안 코드를 `tools/content.py`의 `NAVER_VERIFY`에 붙여넣고 빌드·업로드 → 소유확인 클릭
+   → 요청 > 사이트맵 제출에 `https://fmri.inu.ac.kr/sitemap.xml` 입력, 요청 > 웹 페이지 수집에 첫 페이지 주소 입력
+2. **구글**: [Search Console](https://search.google.com/search-console) → 속성 추가(URL 접두어) → **HTML 태그** 선택
+   → 코드를 `GOOGLE_VERIFY`에 붙여넣고 빌드·업로드 → 확인 → Sitemaps 메뉴에 `sitemap.xml` 제출
+
+등록 뒤 검색 결과에 나타나기까지 보통 며칠에서 몇 주가 걸립니다.
